@@ -1,12 +1,12 @@
 :root {
   --brand-blue: #0755d9;
-  --brand-navy: #081d49;
+  --ink: #20252b;
   --surface-white: #fff;
   --surface-ice: #eaf2fc;
   --radius-pill: 999px;
   --radius-card: 26px;
   --shadow-soft: 0 12px 32px #081d4914;
-  --muted: #465878;
+  --muted: #424b54;
   --line: #cadcf5;
   --font: var(--font-jakarta), Arial, sans-serif;
 }
@@ -20,7 +20,7 @@ html {
 body {
   margin: 0;
   background: #fff;
-  color: var(--brand-navy);
+  color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.55;
@@ -293,7 +293,7 @@ dialog {
   border: 0;
   border-radius: 24px;
   padding: 30px;
-  color: var(--brand-navy);
+  color: var(--ink);
   max-width: calc(100% - 32px);
 }
 dialog::backdrop {
@@ -485,7 +485,7 @@ dialog::backdrop {
   gap: 16px;
   padding: 12px;
   background: white;
-  color: var(--brand-navy);
+  color: var(--ink);
   border-radius: 25px;
   z-index: 4;
   box-shadow: 0 12px 24px #07357f1a;
@@ -1149,7 +1149,7 @@ select {
   border: 1px solid #b7cbe7;
   border-radius: 10px;
   padding: 12px 14px;
-  color: var(--brand-navy);
+  color: var(--ink);
   background: #fff;
   max-width: 100%;
   min-height: 46px;
@@ -1222,7 +1222,7 @@ textarea {
   text-decoration: underline;
 }
 .error-message {
-  border-left: 3px solid var(--brand-navy);
+  border-left: 3px solid var(--ink);
   padding: 12px 16px;
   background: #edf2fa;
   border-radius: 6px;
@@ -1232,7 +1232,7 @@ textarea {
 .field-error {
   font-size: 12px;
   margin-top: 6px;
-  color: #354b72;
+  color: var(--muted);
 }
 .review-list {
   margin: 20px 0;
