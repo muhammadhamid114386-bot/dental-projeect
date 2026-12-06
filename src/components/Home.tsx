@@ -8,6 +8,8 @@ import {
   Leaf,
   ShieldCheck,
   UsersRound,
+  MessageCircle,
+  ClipboardCheck,
 } from 'lucide-react';
 import { ButtonLink, ToothLogo } from './ui';
 import { faqs, visitSteps, type Service } from '@/lib/content';
@@ -296,6 +298,58 @@ export function FaqSection() {
             </summary>
             <p>{a}</p>
           </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function FirstVisitGuide() {
+  const tips = [
+    {
+      Icon: MessageCircle,
+      title: 'Bring your questions',
+      text: 'Think about what you would like to understand, from care options to the next steps.',
+    },
+    {
+      Icon: HeartHandshake,
+      title: 'Share what helps you',
+      text: 'A quieter pace, a clear explanation or time to pause. Your preferences are worth discussing.',
+    },
+    {
+      Icon: ClipboardCheck,
+      title: 'Leave with a clear plan',
+      text: 'Ask about the proposed approach, practical details and what to expect before deciding.',
+    },
+  ];
+  return (
+    <section
+      className="first-visit-guide container"
+      aria-labelledby="first-visit-heading"
+      data-reveal
+    >
+      <div className="visit-guide-intro">
+        <span className="eyebrow">Before your first visit</span>
+        <h2 id="first-visit-heading">
+          A little preparation.
+          <br /> <em>A little more at ease.</em>
+        </h2>
+        <p>
+          Good conversations make the next step feel easier. Here are a few useful starting points.
+        </p>
+        <ButtonLink href="/contact" variant="text-button">
+          Explore the contact demo
+        </ButtonLink>
+      </div>
+      <div className="visit-guide-list">
+        {tips.map(({ Icon, title, text }) => (
+          <article key={title}>
+            <Icon aria-hidden="true" />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
         ))}
       </div>
     </section>

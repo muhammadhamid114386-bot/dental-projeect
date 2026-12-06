@@ -49,3 +49,11 @@ The supplemental skill inspector reached 0 FAIL / 2 WARN with explicit allowance
 - Later sections extend the supplied blue/navy/white system. Staff and stories use truthful empty states rather than invented profiles or reviews.
 
 No outside 21st component was installed or copied. Its booking-form catalog was consulted for behavior, but the supplied locked design and custom components drive this implementation. No external stock media or replacement AI artwork was used.
+
+## User-requested floating navigation and homepage additions
+
+The later request explicitly authorizes a taller hero and additional coordinated sections. The capsule now stays fixed with 14–22 px top spacing and a restrained shadow, including when scrolling. Desktop Services opens on hover and stays open over the menu; pointer exit, Escape, outside click and navigation close it. Touch and keyboard access remain available.
+
+The desktop hero adds roughly 92–120 px of vertical space, with more room below the pedestal and above the trust ribbon. Mobile adds 62 px across its top/bottom spacing. The large masthead, central art, left care copy and right service feature keep the established composition.
+
+Two new sections use the existing palette, type and supplied assets: a treatment explorer with four selectable goals and relevant service/demo links, and a first-visit preparation guide. The explorer supports arrow/Home/End keys and keeps hidden panels out of the accessibility tree. No external UI code or dependencies were added. Forms remain browser-only dummy interactions.

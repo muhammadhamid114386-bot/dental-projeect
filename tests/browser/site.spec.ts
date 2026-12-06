@@ -45,7 +45,7 @@ test('admin and application API endpoints have been removed', async ({ page, req
 
 test('search and the services dropdown navigate to real pages', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.service-dropdown summary').click();
+  await page.locator('.service-dropdown summary').hover();
   await expect(page.locator('.dropdown-links')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.dropdown-links')).not.toBeVisible();
@@ -53,6 +53,68 @@ test('search and the services dropdown navigate to real pages', async ({ page })
   await page.getByLabel('Search services and pages').fill('implant');
   await page.locator('.search-results').getByRole('link', { name: 'Dental Implants' }).click();
   await expect(page).toHaveURL(/services\/dental-implants\/?$/);
+});
+
+test('floating navigation keeps its top spacing while scrolling on desktop and mobile', async ({
+  page,
+}) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const header = page.locator('.header');
+    const before = await header.boundingBox();
+    expect(before!.y).toBeGreaterThanOrEqual(14);
+    await page.evaluate(() => window.scrollTo({ top: 1800, behavior: 'instant' }));
+    const after = await header.boundingBox();
+    expect(Math.abs(after!.y - before!.y)).toBeLessThan(1);
+    await expect(header).toBeInViewport();
+    expect(
+      await page
+        .locator('.site-header-wrap')
+        .evaluate((element) => getComputedStyle(element).position),
+    ).toBe('fixed');
+  }
+});
+
+test('services opens on hover, stays open across the panel and closes on pointer exit', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const summary = page.locator('.service-dropdown summary');
+  const dropdown = page.locator('.dropdown-links');
+  await summary.hover();
+  await expect(dropdown).toBeVisible();
+  await dropdown.getByRole('link', { name: 'Dental Implants', exact: true }).hover();
+  await expect(dropdown).toBeVisible();
+  await page.mouse.move(10, 600);
+  await expect(dropdown).not.toBeVisible();
+  await summary.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(dropdown).toBeVisible();
+  await expect(dropdown.getByRole('link', { name: 'All services', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dropdown).not.toBeVisible();
+  await expect(summary).toBeFocused();
+});
+
+test('treatment explorer works with pointer and keyboard and opens the matching demo service', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const tabs = page.getByRole('tablist', { name: 'Explore care by your goal' });
+  await tabs.getByRole('tab', { name: 'Replace a missing tooth', exact: true }).click();
+  let panel = page.getByRole('tabpanel');
+  await expect(panel.getByRole('heading', { name: 'Dental Implants', exact: true })).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.getByRole('tab', { name: 'Explore straighter teeth' })).toBeFocused();
+  await expect(panel.getByRole('heading', { name: 'Orthodontics', exact: true })).toBeVisible();
+  await page.keyboard.press('Home');
+  await expect(tabs.getByRole('tab', { name: 'A fresher smile' })).toBeFocused();
+  await expect(panel.getByRole('heading', { name: 'Teeth Cleaning', exact: true })).toBeVisible();
+  await tabs.getByRole('tab', { name: 'Protect a tooth', exact: true }).click();
+  panel = page.getByRole('tabpanel');
+  await panel.getByRole('link', { name: 'Try the appointment demo' }).click();
+  await expect(page.getByRole('radio', { name: 'Cavity Treatment', exact: true })).toBeChecked();
 });
 
 test('mobile navigation contains focus and closes on Escape and navigation', async ({ page }) => {

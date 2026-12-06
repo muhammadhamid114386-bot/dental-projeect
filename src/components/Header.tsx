@@ -33,7 +33,8 @@ export default function Header({ services, phone }: { services: Service[]; phone
     [query, setQuery] = useState('');
   const drawer = useRef<HTMLDialogElement>(null),
     searchDialog = useRef<HTMLDialogElement>(null),
-    dropdown = useRef<HTMLDetailsElement>(null);
+    dropdown = useRef<HTMLDetailsElement>(null),
+    dropdownInput = useRef<'pointer' | 'keyboard'>('pointer');
   useEffect(() => {
     const d = drawer.current;
     if (menu) d?.showModal();
@@ -58,8 +59,19 @@ export default function Header({ services, phone }: { services: Service[]; phone
       if (dropdown.current && !dropdown.current.contains(e.target as Node))
         dropdown.current.open = false;
     };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && dropdown.current?.open) {
+        dropdown.current.open = false;
+        if (dropdown.current.contains(document.activeElement))
+          dropdown.current.querySelector('summary')?.focus();
+      }
+    };
     document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', escape);
+    };
   }, []);
   const destinations = [
     ...services.map((s) => [s.title, '/services/' + s.slug]),
@@ -76,11 +88,55 @@ export default function Header({ services, phone }: { services: Service[]; phone
           <details
             ref={dropdown}
             className="service-dropdown"
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse' && window.matchMedia('(hover: hover)').matches) {
+                dropdownInput.current = 'pointer';
+                if (dropdown.current) dropdown.current.open = true;
+              }
+            }}
+            onPointerLeave={(e) => {
+              if (
+                e.pointerType === 'mouse' &&
+                dropdownInput.current === 'pointer' &&
+                dropdown.current
+              )
+                dropdown.current.open = false;
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null) && dropdown.current)
+                dropdown.current.open = false;
+            }}
             onKeyDown={(e) => {
-              if (e.key === 'Escape' && dropdown.current) dropdown.current.open = false;
+              dropdownInput.current = 'keyboard';
+              if (e.key === 'Escape' && dropdown.current) {
+                e.preventDefault();
+                dropdown.current.open = false;
+                dropdown.current.querySelector('summary')?.focus();
+              }
+              if (
+                e.key === 'ArrowDown' &&
+                e.target instanceof HTMLElement &&
+                e.target.tagName === 'SUMMARY'
+              ) {
+                e.preventDefault();
+                if (dropdown.current) {
+                  dropdown.current.open = true;
+                  dropdown.current.querySelector<HTMLAnchorElement>('.dropdown-links a')?.focus();
+                }
+              }
             }}
           >
-            <summary>
+            <summary
+              onClick={(e) => {
+                if (
+                  e.detail > 0 &&
+                  window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                ) {
+                  e.preventDefault();
+                  if (dropdown.current) dropdown.current.open = true;
+                }
+              }}
+            >
               Services <ChevronDown size={14} />
             </summary>
             <div className="dropdown-links">

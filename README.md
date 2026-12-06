@@ -36,7 +36,8 @@ Pushing to the linked branch triggers Vercel's normal automatic deployment. Ther
 
 ## Demo interactions
 
-- `/`: approved blue-and-white composition, supplied porcelain tooth, capsule navigation, service feature, trust ribbon, About, services and coordinated supporting sections.
+- `/`: approved blue-and-white composition with a taller hero, supplied porcelain tooth, floating fixed capsule navigation, hover-open desktop service menu, service feature, trust ribbon, About, services and coordinated supporting sections.
+- The homepage treatment explorer switches between four care goals with pointer or keyboard controls and links to the relevant service or dummy appointment flow. A first-visit guide adds simple preparation prompts.
 - `/about`, `/services`, and four `/services/[slug]` pages.
 - `/book`: a browser-only service/date/time/details/review walkthrough. Sample times are fixed illustrations; fields contain dummy defaults. Submit shows **“Thank you!”** and clears the entered details. Reloading resets the demo.
 - `/contact`: dummy fields and a browser-only thank-you message. No email or message is created.
