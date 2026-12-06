@@ -28,7 +28,7 @@ The deployable website is the **`out/` folder**. It contains only static HTML, C
 
 ## Vercel
 
-Import the connected GitHub repository. Use the Next.js framework preset, Node 24.x, build command `npm run build` and output directory `out`. These build/output settings are also declared in `vercel.json`.
+Import the connected GitHub repository. Use the Next.js framework preset, Node 24.x and build command `npm run build`. Leave the Vercel **Output Directory override disabled** (the Next.js adapter uses its default `.next` build metadata and detects the static export). Do not override the Next.js output directory to `out`; that causes `NEXT_NO_ROUTES_MANIFEST`. The exported files in `out/` are for ordinary static hosts and the local preview. Framework/build settings are declared in `vercel.json`.
 
 No database, authentication or email environment variables are needed. Old `DATABASE_PATH`, `DEMO_MODE` and storage settings can be removed from Vercel; the application no longer reads them. `SITE_URL` is optional and only sets build-time metadata. When absent, the Vercel production URL is used automatically. The demo always asks search engines not to index it.
 
