@@ -1,0 +1,58 @@
+[
+  {
+    "name": "hero-tooth",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "originalBytes": 1060323,
+    "webpBytes": 145438
+  },
+  {
+    "name": "clinic-about",
+    "width": 1448,
+    "height": 1086,
+    "alpha": false,
+    "originalBytes": 1806428,
+    "webpBytes": 136662
+  },
+  {
+    "name": "clinic-featured",
+    "width": 1448,
+    "height": 1086,
+    "alpha": false,
+    "originalBytes": 2084340,
+    "webpBytes": 213592
+  },
+  {
+    "name": "teeth-cleaning",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "originalBytes": 949715,
+    "webpBytes": 34216
+  },
+  {
+    "name": "cavity-treatment",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "originalBytes": 897827,
+    "webpBytes": 34540
+  },
+  {
+    "name": "dental-implants",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "originalBytes": 724297,
+    "webpBytes": 38866
+  },
+  {
+    "name": "orthodontics",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "originalBytes": 929833,
+    "webpBytes": 35602
+  }
+]

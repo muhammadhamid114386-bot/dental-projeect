@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-*
+.git
+.env*
+data
+artifacts
+test-results
+playwright-report
+source-assets
+.taste-skill
+*.tsbuildinfo

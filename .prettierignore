@@ -1,0 +1,8 @@
+node_modules
+.next*
+artifacts
+source-assets
+data
+package-lock.json
+test-results
+playwright-report

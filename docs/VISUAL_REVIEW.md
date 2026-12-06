@@ -1,0 +1,51 @@
+# Lumora visual review
+
+The supplied 1122 × 1402 homepage is the locked source of truth. No new art direction was drawn: doing so would conflict with the user's explicit request. The design skill's generic house-style bans on pill navigation, eyebrow labels, tonal gradients, soft shadows, colored heading phrases, compact cards and dividers were treated as exceptions for this reference.
+
+## Round 1
+
+Seen in one second: Lumora and the porcelain tooth.
+
+Idea: The supplied tooth sculpture becomes the focal point beneath a large Lumora masthead, with care information balanced on either side.
+
+Live thing: Service navigation and appointment requests using server-managed availability.
+
+Layout words: hero=layered composition / about=split / services=compact row / philosophy=open columns / experience=split / visit=ordered steps / FAQ=questions / CTA=color field.
+
+Scores: design 7.2 · usability 7.4 · creativity 7.0 · content 7.0 → overall 7.2. These are subjective review notes, not external ratings.
+
+Top problems observed in `artifacts/screenshots/side-by-side.png`: masthead too narrow and low; About copy too small; service illustrations lost visual weight to transparent padding.
+
+Fixes: adjusted masthead proportions and position; increased About copy; trimmed derivative service artwork without changing originals.
+
+## Round 2
+
+Seen in one second: the intended blue/white brand, tooth and service feature.
+
+Idea and live thing: unchanged; reference fidelity takes precedence over invention.
+
+Scores: design 7.5 · usability 7.8 · creativity 7.0 · content 7.2 → overall 7.5.
+
+Top problems: service cards were cramped at the reference width; mobile care features squeezed the last phrase into a narrow column; two pieces of low-contrast/accessible naming UI were found by automated checks.
+
+Fixes: revised service card padding and image sizing; stacked feature icons over their labels on phones; corrected contrast, brand accessible text and modal focus containment.
+
+## Round 3 / final review
+
+Scores: design 7.6 · usability 8.0 · creativity 7.0 · content 7.4 → overall 7.6.
+
+Inspected: first-screen screenshots at 320, 375, 390, 430, 768, 1024, 1122, 1280, 1440 and 1920; full-page section sheets at mobile/tablet/desktop; side-by-side against the locked reference. No horizontal overflow, missing main-page images or runtime exceptions were recorded at these widths.
+
+The supplemental skill inspector reached 0 FAIL / 2 WARN with explicit allowances for the locked styling, compact reference text, deliberate masthead/art overlap, intro, ordered visit steps, multi-line mobile headings and its motion-count heuristic. Its warnings concerned the deliberate wordmark/image composition and its short mobile-title heuristic. This is a style inspection, not accessibility certification. A separate browser motion probe observed 12 Web Animations calls during a scroll sample, zero with reduced motion, and no console errors.
+
+### Fidelity and remaining differences
+
+- The white capsule, oversized masthead, centered supplied tooth/instruments, left copy, right service card, overlapping four-cell ribbon, About split and ice-blue service row follow the approved composition.
+- Plus Jakarta Sans is the approved-family choice, but the raster reference's exact original font metrics are unavailable. Live type differs slightly from the reference.
+- The supplied isolated sculpture and room renders differ in internal proportions/crop from the composite reference. They are reused intact; the page never flattens the reference into a background.
+- The pedestal is a restrained CSS construction. It deliberately has less halo/reflection than the raster render, consistent with the master brief.
+- Unknown credentials/age-range claims were replaced with neutral wording. No unverified phone button is shown. The search button is functional.
+- Mobile rearranges the composition into wordmark → sculpture → care copy/actions → featured card, with a 2 × 2 trust ribbon. This is responsive interpolation rather than a shrunk desktop screenshot.
+- Later sections extend the supplied blue/navy/white system. Staff and stories use truthful empty states rather than invented profiles or reviews.
+
+No outside 21st component was installed or copied. Its booking-form catalog was consulted for behavior, but the supplied locked design and custom components drive this implementation. No external stock media or replacement AI artwork was used.
