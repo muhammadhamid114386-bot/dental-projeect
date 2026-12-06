@@ -4,7 +4,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
-import { getServices, getSettings, isDemo } from '@/lib/db';
+import { services } from '@/lib/content';
 const jakarta = localFont({
   src: '../../public/fonts/plus-jakarta-sans-latin-variable.woff2',
   variable: '--font-jakarta',
@@ -13,19 +13,20 @@ const jakarta = localFont({
   fallback: ['Arial'],
   adjustFontFallback: 'Arial',
 });
-export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(
+    process.env.SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : 'http://127.0.0.1:3000'),
+  ),
   title: {
     default: 'Lumora Dental Clinic | Thoughtful care. Brighter smiles.',
     template: '%s | Lumora Dental Clinic',
   },
   description:
     'Explore the Lumora Dental Clinic concept, discover dental services and request an appointment.',
-  robots:
-    process.env.DEMO_MODE !== 'false'
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     title: 'Lumora Dental Clinic',
     description: 'Thoughtful care. Brighter smiles.',
@@ -33,7 +34,6 @@ export const metadata: Metadata = {
   },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = getSettings();
   return (
     <html lang="en" className={jakarta.variable}>
       <body>
@@ -41,10 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <div className="site-header-wrap">
-          <Header services={getServices()} phone={settings.phone} />
+          <Header services={services} phone="" />
         </div>
         <main id="main">{children}</main>
-        <Footer settings={settings} demo={isDemo()} />
+        <Footer />
         <Motion />
       </body>
     </html>

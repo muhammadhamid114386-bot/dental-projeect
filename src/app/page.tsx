@@ -9,14 +9,14 @@ import {
   FaqSection,
 } from '@/components/Home';
 import { BookingCTA } from '@/components/Footer';
-import { getServices } from '@/lib/db';
+import { services } from '@/lib/content';
 export default function Home() {
   return (
     <>
       <Hero />
       <TrustRibbon />
       <AboutSection />
-      <ServicesSection services={getServices()} />
+      <ServicesSection services={services} />
       <WhySection />
       <Experience />
       <VisitSteps />

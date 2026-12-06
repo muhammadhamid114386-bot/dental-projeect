@@ -1,34 +1,29 @@
 import { PageHeading } from '@/components/ui';
-export const metadata = { title: 'Website Terms' };
+export const metadata = { title: 'Demo Website Terms' };
 export default function Terms() {
   return (
     <div className="inner-page container legal">
-      <PageHeading eyebrow="Using this website" title="Website terms" />
+      <PageHeading eyebrow="Using this demo" title="Website terms" />
       <div className="notice">
-        Draft terms pending clinic and legal review. This preview is not a live dental practice
-        service.
+        This website is a frontend design demonstration shared as a reference for prospective
+        clients.
       </div>
-      <h2>Appointment requests</h2>
+      <h2>Illustrative interactions</h2>
       <p>
-        Submitting a request does not confirm an appointment. The clinic must review and confirm a
-        time. In demo mode, all requests are for testing and do not arrange real care.
+        Services, sample times and form interactions demonstrate the design. Submitting either form
+        shows a thank-you message only. No appointment, enquiry or email is created, and nothing
+        entered in the forms is saved.
       </p>
-      <h2>Information and imagery</h2>
+      <h2>Concept imagery and content</h2>
       <p>
-        Service descriptions introduce treatment topics. They are not a diagnosis or personalized
-        advice. Supplied clinic visuals are concept renderings. No staff credentials, patient
-        reviews or clinic location are represented as verified.
+        The supplied clinic images are concept renderings. Service text introduces dental topics and
+        is not personalized medical advice. Team profiles, patient reviews and clinic contact
+        details are not presented as verified business information.
       </p>
-      <h2>Changes and cancellations</h2>
+      <h2>Trying the forms</h2>
       <p>
-        Use the contact form to ask about an existing request. Actual cancellation, rescheduling,
-        payment and attendance policies must be published by the clinic before launch.
-      </p>
-      <h2>Website use</h2>
-      <p>
-        Please submit accurate contact details for real requests once enabled, avoid sensitive
-        medical information in public forms, and do not misuse the service. Official business
-        identity and contact details will be added before live operation.
+        Please use dummy details and avoid personal, payment or medical information. The demo does
+        not arrange dental care or provide an urgent-care service.
       </p>
     </div>
   );

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Brand, ButtonLink } from './ui';
-import type { Settings } from '@/lib/types';
 export function BookingCTA() {
   return (
     <section className="booking-cta container" data-reveal>
@@ -15,7 +14,7 @@ export function BookingCTA() {
     </section>
   );
 }
-export default function Footer({ settings, demo }: { settings: Settings; demo: boolean }) {
+export default function Footer() {
   return (
     <footer className="footer container">
       <div className="footer-top">
@@ -34,25 +33,17 @@ export default function Footer({ settings, demo }: { settings: Settings; demo: b
         </div>
         <div>
           <h2>Your visit</h2>
-          <Link href="/book">Request an appointment</Link>
+          <Link href="/book">Try the appointment demo</Link>
           <Link href="/contact">Contact us</Link>
           <Link href="/patient-stories">Patient stories</Link>
         </div>
         <div>
-          <h2>Get in touch</h2>
-          {settings.phone && (
-            <a href={'tel:' + settings.phone.replace(/[^+\d]/g, '')}>{settings.phone}</a>
-          )}
-          {settings.email && <a href={'mailto:' + settings.email}>{settings.email}</a>}
-          {settings.address ? (
-            <p>{settings.address}</p>
-          ) : (
-            <p>
-              Clinic contact details
-              <br />
-              will be shared before launch.
-            </p>
-          )}
+          <h2>A vision for better care</h2>
+          <p>
+            A dental website concept,
+            <br />
+            created for demonstration.
+          </p>
         </div>
       </div>
       <div className="footer-bottom">
@@ -60,12 +51,11 @@ export default function Footer({ settings, demo }: { settings: Settings; demo: b
         <div>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
-          <Link href="/admin">Staff sign in</Link>
         </div>
       </div>
       <p className="concept-note">
-        {demo ? 'Demo website · ' : ''}Supplied clinic images are concept visuals. Services and
-        clinic information await verification.
+        Frontend concept demo · Supplied clinic images are concept visuals. Forms show a thank-you
+        message only; nothing is sent or saved.
       </p>
     </footer>
   );

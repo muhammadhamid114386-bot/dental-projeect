@@ -1,40 +1,34 @@
 import { PageHeading } from '@/components/ui';
-export const metadata = { title: 'Privacy Notice' };
+export const metadata = { title: 'Demo Privacy Notice' };
 export default function Privacy() {
   return (
     <div className="inner-page container legal">
-      <PageHeading eyebrow="Your information" title="Privacy notice" />
+      <PageHeading eyebrow="About this demo" title="Privacy notice" />
       <div className="notice">
-        Draft policy for this demonstration. The clinic must review and publish its own privacy
-        notice, retention periods and contact information before accepting real patient enquiries.
+        Lumora is a frontend design reference, not an operating dental clinic website. Please use
+        dummy details when trying its forms.
       </div>
-      <h2>What this preview stores</h2>
+      <h2>Forms are demonstrations</h2>
       <p>
-        Appointment requests store the selected service, date, time, name, phone, email, optional
-        note and status. Contact enquiries store your name, email, subject and message. Please use
-        test details in demo mode and do not submit medical history.
+        The appointment and contact forms display a thank-you message in your browser. Form details
+        are not submitted, emailed or stored by this application. They are held only while you
+        interact with the page and are reset after the demo or when the page is reloaded.
       </p>
-      <h2>Why it is stored</h2>
+      <h2>No accounts or patient records</h2>
       <p>
-        Records support request review, scheduling and enquiry responses. Authorized staff can view
-        and manage these records. An audit log records staff actions. No marketing subscription is
-        created.
+        This demo has no database, staff accounts, appointment records, inbox, payment processing or
+        email service.
       </p>
-      <h2>Sessions and security</h2>
+      <h2>Welcome animation</h2>
       <p>
-        Staff authentication uses a secure session cookie in production. The welcome intro uses
-        session storage to avoid repeating. No analytics or advertising cookies are included.
+        A browser session flag remembers whether the welcome animation has already played. This flag
+        contains no form details or personal information. There are no application analytics or
+        advertising cookies.
       </p>
-      <h2>Retention and your choices</h2>
+      <h2>Website hosting</h2>
       <p>
-        Before launch, the clinic must define a retention schedule, deletion process and verified
-        privacy contact. Demo records should be removed before the service opens to real patients.
-        Database backups must follow the same retention and access policy.
-      </p>
-      <h2>Service providers</h2>
-      <p>
-        Data is stored on the configured server. Email and SMS integrations are not enabled. Hosting
-        provider details and any future processors must be added here before live use.
+        The hosting provider may process ordinary request logs to deliver website files. This demo
+        notice is not a privacy policy for a real dental practice.
       </p>
     </div>
   );

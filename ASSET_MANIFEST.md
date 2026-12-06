@@ -16,6 +16,6 @@ No Lumora ZIP was available in Downloads. All supplied individual files were ins
 
 Full original names begin with `ChatGPT Image Dec 5, 2026, `. All five isolated tooth images have alpha transparency. The two clinic scenes are opaque, 1448 × 1086. The reference is 1122 × 1402. Isolated artwork is 1254 × 1254.
 
-`npm run assets` uses Sharp to preserve alpha, trim excess transparent padding from service artwork, resize, and encode WebP. Detailed dimensions and byte counts are in `docs/asset-audit.json`. Browser-optimized delivery uses `next/image`. Original PNGs remain the lossless fallback/source files. No new AI images or external stock imagery were used.
+`npm run assets` uses Sharp at development time to preserve alpha, trim excess transparent padding from service artwork, resize, and encode WebP. Detailed dimensions and byte counts are in `docs/asset-audit.json`. The static export serves these pre-optimized WebP files directly; `next/image` renders the image elements without a runtime image API. Original PNGs remain the lossless fallback/source files. No new AI images or external stock imagery were used.
 
 The scenes are concept renderings. A footer note and the relevant content distinguish them from verified premises. The tooth outline is a small custom SVG brand mark, and interface icons are Lucide. Text, layouts, curves and the pedestal are actual HTML/CSS/SVG components.

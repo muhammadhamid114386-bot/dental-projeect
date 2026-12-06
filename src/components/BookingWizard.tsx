@@ -1,136 +1,71 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { Service } from '@/lib/content';
-type Details = {
-  name: string;
-  phone: string;
-  email: string;
-  note: string;
-  consent: boolean;
-  website: string;
+
+const sampleTimes = ['09:00', '10:00', '11:30', '14:00', '15:30', '17:00'];
+const sampleDetails = {
+  name: 'Demo Visitor',
+  phone: '0300 0000000',
+  email: 'demo@example.com',
+  note: '',
 };
-export default function BookingWizard({
-  services,
-  demo,
-  enabled,
-  timezone,
-  initialService,
-  today,
-}: {
-  services: Service[];
-  demo: boolean;
-  enabled: boolean;
-  timezone: string;
-  initialService: string;
-  today: string;
-}) {
-  const [step, setStep] = useState(0),
-    [service, setService] = useState(
-      services.some((s) => s.slug === initialService) ? initialService : 'consultation',
-    ),
-    [date, setDate] = useState(''),
-    [time, setTime] = useState(''),
-    [slots, setSlots] = useState<string[]>([]),
-    [loading, setLoading] = useState(false),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState(''),
-    [done, setDone] = useState<{ reference: string; demo: boolean } | null>(null),
-    [details, setDetails] = useState<Details>({
-      name: '',
-      phone: '',
-      email: '',
-      note: '',
-      consent: false,
-      website: '',
-    });
+
+export default function BookingWizard({ services }: { services: Service[] }) {
+  const params = useSearchParams();
+  const selected = params.get('service');
+  const [step, setStep] = useState(0);
+  const [service, setService] = useState(
+    services.some((s) => s.slug === selected) ? selected! : 'consultation',
+  );
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('09:00');
+  const [details, setDetails] = useState({ ...sampleDetails });
+  const [done, setDone] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (!date) return;
-    const controller = new AbortController();
-    fetch('/api/availability?date=' + date, { signal: controller.signal })
-      .then(async (r) => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.error);
-        setSlots(data.slots);
-      })
-      .catch((e) => {
-        if (e.name !== 'AbortError') setError(e.message || 'Unable to load times.');
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, [date]);
-  function go(next: number) {
-    setError('');
-    setStep(next);
-    setTimeout(() => heading.current?.focus(), 0);
-  }
   const serviceTitle = services.find((s) => s.slug === service)?.title || 'General consultation';
-  async function submit() {
-    setBusy(true);
-    setError('');
-    try {
-      const res = await fetch('/api/book', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ service, date, time, ...details }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 409) {
-          setTime('');
-          setStep(1);
-          const response = await fetch('/api/availability?date=' + date);
-          if (response.ok) setSlots((await response.json()).slots);
-        }
-        throw new Error(data.error);
-      }
-      setDone(data);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Unable to send your request. Please try again.');
-    } finally {
-      setBusy(false);
-    }
+
+  function go(next: number) {
+    setStep(next);
+    requestAnimationFrame(() => heading.current?.focus());
   }
+  function submitDemo() {
+    setDetails({ ...sampleDetails });
+    setDate('');
+    setTime('09:00');
+    setDone(true);
+  }
+
   return (
     <div className="form-panel">
-      {demo && enabled && (
-        <div className="notice">
-          <strong>Demo appointment request</strong>
-          <br />
-          Use test details only. This saves a demo request and does not book real dental care. Times
-          are illustrative, in {timezone}.
-        </div>
-      )}
-      {!enabled && (
-        <div className="notice">
-          Appointment requests are not open yet. Please check back after the clinic publishes its
-          availability.
-        </div>
-      )}
+      <div className="notice">
+        <strong>Appointment demo</strong>
+        <br />
+        Try the experience with dummy details. Nothing is sent or saved, and no appointment is
+        booked.
+      </div>
       {done ? (
         <div className="success-state" role="status">
           <CheckCircle2 />
-          <h2>
-            {done.demo ? 'Demo request saved' : 'Appointment request received — not yet confirmed.'}
-          </h2>
-          <p>
-            {done.demo
-              ? 'Your test request is saved in the demo dashboard. No real appointment has been booked.'
-              : 'The clinic will review your request. Please wait for staff confirmation before attending.'}
-          </p>
-          <p>
-            Reference: <strong>{done.reference}</strong>
-            <br />
-            {serviceTitle} · {date} at {time} ({timezone})
-          </p>
-          <p>No confirmation email has been sent.</p>
-          <Link className="button" href="/">
-            Back to Lumora
-          </Link>
+          <h2>Thank you!</h2>
+          <p>You’ve reached the end of the appointment demo.</p>
+          <p>No appointment was booked and no information was sent or saved.</p>
+          <div className="form-actions">
+            <button
+              className="secondary-button"
+              onClick={() => {
+                setDone(false);
+                go(0);
+              }}
+            >
+              Try the demo again
+            </button>
+            <Link className="button" href="/">
+              Back to Lumora
+            </Link>
+          </div>
         </div>
       ) : (
         <>
@@ -149,20 +84,15 @@ export default function BookingWizard({
             {
               [
                 'What brings you in?',
-                'Find a time for your smile.',
-                'A few details about you.',
-                'Review your request.',
+                'Pick a sample time.',
+                'Try the sample details.',
+                'Review your demo.',
               ][step]
             }
           </h2>
-          {error && (
-            <div className="error-message" role="alert">
-              {error}
-            </div>
-          )}
           {step === 0 && (
             <>
-              <fieldset disabled={!enabled} style={{ border: 0, padding: 0, margin: 0 }}>
+              <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
                 <legend className="status-text">Choose a service</legend>
                 <div className="choice-grid">
                   {[{ slug: 'consultation', title: 'General consultation' }, ...services].map(
@@ -183,7 +113,7 @@ export default function BookingWizard({
               </fieldset>
               <div className="form-actions">
                 <span />
-                <button className="button" disabled={!enabled} onClick={() => go(1)}>
+                <button className="button" onClick={() => go(1)}>
                   Choose a time <ArrowRight size={18} />
                 </button>
               </div>
@@ -192,56 +122,29 @@ export default function BookingWizard({
           {step === 1 && (
             <>
               <div className="field">
-                <label htmlFor="date">Preferred date</label>
+                <label htmlFor="date">Sample date</label>
                 <input
                   id="date"
                   type="date"
-                  min={today}
-                  max={new Date(new Date(today + 'T12:00:00Z').getTime() + 89 * 86400000)
-                    .toISOString()
-                    .slice(0, 10)}
                   value={date}
-                  onChange={(e) => {
-                    setDate(e.target.value);
-                    setTime('');
-                    setSlots([]);
-                    setError('');
-                    setLoading(true);
-                  }}
+                  onChange={(e) => setDate(e.target.value)}
                 />
-                <small>Times are shown in {timezone}. Requests need staff confirmation.</small>
+                <small>
+                  These are illustrative times for the demo, not live clinic availability.
+                </small>
               </div>
-              <div aria-live="polite">
-                {loading ? (
-                  <p className="status-text">Checking times…</p>
-                ) : date && slots.length === 0 ? (
-                  <div className="notice">
-                    No times are available on this date. Please choose another day.
-                  </div>
-                ) : date ? (
-                  <>
-                    <p className="status-text">Available request times</p>
-                    <div className="slot-grid">
-                      {slots.map((slot) => (
-                        <button
-                          key={slot}
-                          aria-pressed={time === slot}
-                          onClick={() => setTime(slot)}
-                        >
-                          {slot}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <p className="status-text">Select a date to see available request times.</p>
-                )}
+              <div className="slot-grid">
+                {sampleTimes.map((slot) => (
+                  <button key={slot} aria-pressed={time === slot} onClick={() => setTime(slot)}>
+                    {slot}
+                  </button>
+                ))}
               </div>
               <div className="form-actions">
                 <button className="secondary-button" onClick={() => go(0)}>
                   Back
                 </button>
-                <button className="button" disabled={!time || loading} onClick={() => go(2)}>
+                <button className="button" disabled={!date} onClick={() => go(2)}>
                   Your details <ArrowRight size={18} />
                 </button>
               </div>
@@ -249,6 +152,7 @@ export default function BookingWizard({
           )}
           {step === 2 && (
             <form
+              autoComplete="off"
               onSubmit={(e) => {
                 e.preventDefault();
                 go(3);
@@ -261,7 +165,6 @@ export default function BookingWizard({
                   required
                   minLength={2}
                   maxLength={100}
-                  autoComplete="name"
                   value={details.name}
                   onChange={(e) => setDetails({ ...details, name: e.target.value })}
                 />
@@ -274,7 +177,6 @@ export default function BookingWizard({
                     type="tel"
                     required
                     pattern="\+?[0-9 ()\-]{7,24}"
-                    autoComplete="tel"
                     value={details.phone}
                     onChange={(e) => setDetails({ ...details, phone: e.target.value })}
                   />
@@ -286,7 +188,6 @@ export default function BookingWizard({
                     type="email"
                     required
                     maxLength={200}
-                    autoComplete="email"
                     value={details.email}
                     onChange={(e) => setDetails({ ...details, email: e.target.value })}
                   />
@@ -294,8 +195,7 @@ export default function BookingWizard({
               </div>
               <div className="field">
                 <label htmlFor="note">
-                  Anything else?{' '}
-                  <small>Optional · Please do not include medical or sensitive information.</small>
+                  Anything else? <small>Optional · Use dummy text only.</small>
                 </label>
                 <textarea
                   id="note"
@@ -304,40 +204,12 @@ export default function BookingWizard({
                   onChange={(e) => setDetails({ ...details, note: e.target.value })}
                 />
               </div>
-              <div className="honeypot" aria-hidden="true">
-                <label htmlFor="website">Website</label>
-                <input
-                  id="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={details.website}
-                  onChange={(e) => setDetails({ ...details, website: e.target.value })}
-                />
-              </div>
-              <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  required
-                  checked={details.consent}
-                  onChange={(e) => setDetails({ ...details, consent: e.target.checked })}
-                />
-                <span>
-                  I agree to be contacted about this request and have read the{' '}
-                  <Link href="/privacy" target="_blank">
-                    privacy notice
-                  </Link>
-                  .{' '}
-                  {demo
-                    ? 'I understand this is a demo.'
-                    : 'This is a request, not a confirmed appointment.'}
-                </span>
-              </label>
               <div className="form-actions">
                 <button type="button" className="secondary-button" onClick={() => go(1)}>
                   Back
                 </button>
                 <button className="button" type="submit">
-                  Review request <ArrowRight size={18} />
+                  Review demo <ArrowRight size={18} />
                 </button>
               </div>
             </form>
@@ -347,8 +219,8 @@ export default function BookingWizard({
               <dl className="review-list">
                 {[
                   ['Service', serviceTitle],
-                  ['Date', date],
-                  ['Time', time + ' · ' + timezone],
+                  ['Sample date', date],
+                  ['Sample time', time],
                   ['Name', details.name],
                   ['Phone', details.phone],
                   ['Email', details.email],
@@ -361,20 +233,14 @@ export default function BookingWizard({
                 ))}
               </dl>
               <p className="status-text">
-                {demo
-                  ? 'This is a demo request. No real appointment or email will be created.'
-                  : 'Your request needs staff confirmation. No automatic email is sent.'}
+                Click submit to see the demo thank-you message. Nothing will be sent or saved.
               </p>
               <div className="form-actions">
-                <button className="secondary-button" disabled={busy} onClick={() => go(2)}>
+                <button className="secondary-button" onClick={() => go(2)}>
                   Edit details
                 </button>
-                <button className="button" disabled={busy} onClick={submit}>
-                  {busy
-                    ? 'Sending request…'
-                    : demo
-                      ? 'Save demo request'
-                      : 'Send appointment request'}
+                <button className="button" onClick={submitDemo}>
+                  Submit demo
                 </button>
               </div>
             </>

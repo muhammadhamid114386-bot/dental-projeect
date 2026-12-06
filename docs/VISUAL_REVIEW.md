@@ -8,7 +8,7 @@ Seen in one second: Lumora and the porcelain tooth.
 
 Idea: The supplied tooth sculpture becomes the focal point beneath a large Lumora masthead, with care information balanced on either side.
 
-Live thing: Service navigation and appointment requests using server-managed availability.
+Interactive element: Service navigation and a browser-only appointment walkthrough with dummy details and a thank-you message.
 
 Layout words: hero=layered composition / about=split / services=compact row / philosophy=open columns / experience=split / visit=ordered steps / FAQ=questions / CTA=color field.
 
@@ -22,7 +22,7 @@ Fixes: adjusted masthead proportions and position; increased About copy; trimmed
 
 Seen in one second: the intended blue/white brand, tooth and service feature.
 
-Idea and live thing: unchanged; reference fidelity takes precedence over invention.
+Idea and interaction: unchanged; reference fidelity takes precedence over invention.
 
 Scores: design 7.5 · usability 7.8 · creativity 7.0 · content 7.2 → overall 7.5.
 

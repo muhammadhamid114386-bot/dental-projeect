@@ -7,6 +7,7 @@ export default defineConfig([
   globalIgnores([
     '.next/**',
     '.next-*/**',
+    'out/**',
     'artifacts/**',
     'source-assets/**',
     'next-env.d.ts',

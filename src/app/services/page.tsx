@@ -1,7 +1,7 @@
 import { PageHeading } from '@/components/ui';
 import { ServiceCards, FaqSection } from '@/components/Home';
 import { BookingCTA } from '@/components/Footer';
-import { getServices } from '@/lib/db';
+import { services } from '@/lib/content';
 export const metadata = { title: 'Our Services' };
 export default function Services() {
   return (
@@ -12,7 +12,7 @@ export default function Services() {
           title="Care for every kind of smile."
           description="Explore our treatment concepts and find a starting point for your conversation with the team."
         />
-        <ServiceCards services={getServices()} />
+        <ServiceCards services={services} />
         <p className="notice">
           Service availability and individual suitability will be verified by the clinic.
           Information here is an introduction, not personalized dental advice.

@@ -2,15 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ButtonLink, PageHeading } from '@/components/ui';
-import { getServices } from '@/lib/db';
+import { services } from '@/lib/content';
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return services.map((service) => ({ slug: service.slug }));
+}
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = getServices().find((s) => s.slug === slug);
+  const service = services.find((s) => s.slug === slug);
   return { title: service?.title || 'Dental service', description: service?.summary };
 }
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = getServices().find((s) => s.slug === slug);
+  const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
   return (
     <div className="inner-page container">
