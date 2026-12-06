@@ -1,5 +1,7 @@
 import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+const base = process.argv[2] ?? 'http://127.0.0.1:3000';
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -13,11 +15,15 @@ for (const reduced of [false, true]) {
   await context.addInitScript(() => {
     sessionStorage.setItem('lumora-intro', 'seen');
     window.motionTargets = [];
-    const original = Element.prototype.animate;
-    Element.prototype.animate = function (...args) {
-      window.motionTargets.push(this.className || this.tagName);
-      return original.apply(this, args);
-    };
+    window.addEventListener(
+      'animationstart',
+      (event) => {
+        if (event.animationName === 'section-arrival') {
+          window.motionTargets.push(event.target.className || event.target.tagName);
+        }
+      },
+      true,
+    );
   });
   const page = await context.newPage();
   const errors = [];
@@ -25,16 +31,20 @@ for (const reduced of [false, true]) {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('http://127.0.0.1:3000', { waitUntil: 'networkidle' });
+  await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 250) {
       window.scrollTo({ top: y, behavior: 'instant' });
       await new Promise((r) => setTimeout(r, 120));
     }
   });
+  const animationTargets = await page.evaluate(() => window.motionTargets);
+  if (reduced) assert.equal(animationTargets.length, 0);
+  else assert.ok(animationTargets.length > 8, 'Home sections should animate on viewport entry');
+  assert.deepEqual(errors, []);
   reports.push({
     reducedMotion: reduced,
-    animationTargets: await page.evaluate(() => window.motionTargets),
+    animationTargets,
     errors,
   });
   await context.close();

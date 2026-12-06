@@ -1,26 +1,94 @@
-import { PageHeading } from '@/components/ui';
-import { ServiceCards, FaqSection } from '@/components/Home';
-import { BookingCTA } from '@/components/Footer';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  EditorialHero,
+  EditorialImage,
+  EditorialQuestions,
+  InteriorCTA,
+  JumpLink,
+  TextLink,
+} from '@/components/Interior';
 import { services } from '@/lib/content';
+import { serviceDetails } from '@/lib/service-details';
+
 export const metadata = { title: 'Our Services' };
+
 export default function Services() {
   return (
-    <div className="inner-page">
-      <div className="container">
-        <PageHeading
-          eyebrow="Our services"
-          title="Care for every kind of smile."
-          description="Explore our treatment concepts and find a starting point for your conversation with the team."
-        />
-        <ServiceCards services={services} />
-        <p className="notice">
-          Service availability and individual suitability will be verified by the clinic.
-          Information here is an introduction, not personalized dental advice.
-        </p>
-      </div>
-      <div style={{ height: 45 }} />
-      <FaqSection />
-      <BookingCTA />
+    <div className="editorial-page">
+      <EditorialHero
+        current="Services"
+        title="Dental care for every smile."
+        description="From preventive visits to restoring a tooth, find a place to start and see what the first conversation could look like."
+        media={
+          <EditorialImage
+            asset="clinic-featured"
+            alt="Blue dental chair in the Lumora concept clinic"
+            priority
+          />
+        }
+      >
+        <JumpLink to="treatments">Explore treatments</JumpLink>
+      </EditorialHero>
+      <section id="treatments" className="interior-shell interior-section" data-reveal>
+        <div className="interior-section-heading" data-reveal-item>
+          <h2>Explore our treatments</h2>
+          <p>
+            Each guide covers the purpose of the visit, what to expect and questions you can bring
+            along.
+          </p>
+        </div>
+        <ul className="treatment-directory">
+          {services.map((service) => (
+            <li key={service.slug} data-reveal-item>
+              <Link href={'/services/' + service.slug}>
+                <EditorialImage asset={service.image} kind="tooth" />
+                <div>
+                  <h3>{service.title}</h3>
+                  <p className="interior-label">{serviceDetails[service.slug].category}</p>
+                  <p>{service.summary}</p>
+                </div>
+                <span className="directory-arrow">
+                  <ArrowUpRight size={21} aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="interior-band" data-reveal>
+        <div className="interior-shell interior-split">
+          <h2 data-reveal-item>Where should I start?</h2>
+          <div data-reveal-item>
+            <p>
+              Start with what you’ve noticed or what you’d like to change. A consultation gives you
+              room to discuss your priorities before choosing a treatment.
+            </p>
+            <TextLink href="/#first-visit-heading">Read the first-visit guide</TextLink>
+          </div>
+        </div>
+      </section>
+      <EditorialQuestions
+        title="Choosing a service"
+        questions={[
+          [
+            'What if I’m unsure which service fits?',
+            'Start with a general consultation. You can talk through what brought you in and ask what should be assessed first.',
+          ],
+          [
+            'Does choosing a service commit me to treatment?',
+            'A consultation is an opportunity to ask about suitable options, timing and costs before making a decision.',
+          ],
+          [
+            'How does the appointment demo work?',
+            'Choose a service or general consultation and try the sample booking flow. The demo shows a thank-you message.',
+          ],
+        ]}
+      />
+      <InteriorCTA
+        title="Try planning a visit."
+        description="Choose a sample service and time in the appointment demo."
+      />
     </div>
   );
 }

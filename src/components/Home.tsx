@@ -97,6 +97,7 @@ export function AboutSection() {
     <section className="about-section container" data-reveal>
       <Image
         className="about-image"
+        data-reveal-item
         src="/assets/lumora/clinic-about.webp"
         width={900}
         height={720}
@@ -105,15 +106,15 @@ export function AboutSection() {
       />
       <div className="about-copy">
         <span className="pill">About Us</span>
-        <h2>
+        <h2 data-reveal-item>
           A Modern Dental Clinic for the <em>Whole Family.</em>
         </h2>
-        <p>
+        <p data-reveal-item>
           Lumora Dental Clinic is dedicated to providing personalized, high-quality dental
           treatments in a comfortable and welcoming environment. With thoughtful technology and an
           attentive team, we aim to make dental care simple and stress-free.
         </p>
-        <div className="about-features">
+        <div className="about-features" data-reveal-item>
           <div>
             <span className="icon-tile">
               <Leaf />
@@ -142,7 +143,7 @@ export function ServiceCards({ services }: { services: Service[] }) {
   return (
     <div className="service-grid">
       {services.map((s) => (
-        <Link key={s.slug} className="service-card" href={'/services/' + s.slug}>
+        <Link key={s.slug} className="service-card" href={'/services/' + s.slug} data-reveal-item>
           <Image
             src={'/assets/lumora/' + s.image + '.webp'}
             width={100}
@@ -174,7 +175,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
         <path d="M0 26C130-10 260 12 440 6S840 0 1050 20 1310-4 1440 8V42H0Z" fill="currentColor" />
       </svg>
       <div className="wide-container">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal-item>
           <span className="eyebrow ruled">Our services</span>
           <h2>
             Complete Dental Care in <em>One Place.</em>
@@ -189,7 +190,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
 export function WhySection() {
   return (
     <section className="why-section container" data-reveal>
-      <div className="section-heading">
+      <div className="section-heading" data-reveal-item>
         <span className="eyebrow">The Lumora approach</span>
         <h2>
           Good care starts with <em>you.</em>
@@ -216,7 +217,7 @@ export function WhySection() {
         ].map(([Icon, title, text]) => {
           const I = Icon as typeof HeartHandshake;
           return (
-            <article key={String(title)}>
+            <article key={String(title)} data-reveal-item>
               <I />
               <h3>{String(title)}</h3>
               <p>{String(text)}</p>
@@ -230,7 +231,7 @@ export function WhySection() {
 export function Experience() {
   return (
     <section className="experience container" data-reveal>
-      <div>
+      <div data-reveal-item>
         <span className="eyebrow">A little more at ease</span>
         <h2>
           A comfortable
@@ -244,6 +245,7 @@ export function Experience() {
         <small>Clinic concept visual</small>
       </div>
       <Image
+        data-reveal-item
         src="/assets/lumora/clinic-featured.webp"
         width={900}
         height={650}
@@ -256,7 +258,7 @@ export function Experience() {
 export function VisitSteps() {
   return (
     <section className="visit-section container" data-reveal>
-      <div className="section-heading">
+      <div className="section-heading" data-reveal-item>
         <span className="eyebrow">Your next step</span>
         <h2>
           Your visit, <em>made simple.</em>
@@ -264,7 +266,7 @@ export function VisitSteps() {
       </div>
       <ol className="visit-steps">
         {visitSteps.map(([title, text], i) => (
-          <li key={title}>
+          <li key={title} data-reveal-item>
             <span>{String(i + 1).padStart(2, '0')}</span>
             <h3>{title}</h3>
             <p>{text}</p>
@@ -277,7 +279,7 @@ export function VisitSteps() {
 export function FaqSection() {
   return (
     <section className="faq-section container" data-reveal>
-      <div>
+      <div data-reveal-item>
         <span className="eyebrow">A little clarity</span>
         <h2>
           Questions,
@@ -291,7 +293,7 @@ export function FaqSection() {
       </div>
       <div className="faq-list">
         {faqs.map(([q, a]) => (
-          <details key={q}>
+          <details key={q} data-reveal-item>
             <summary>
               {q}
               <span aria-hidden="true">+</span>
@@ -328,7 +330,7 @@ export function FirstVisitGuide() {
       aria-labelledby="first-visit-heading"
       data-reveal
     >
-      <div className="visit-guide-intro">
+      <div className="visit-guide-intro" data-reveal-item>
         <span className="eyebrow">Before your first visit</span>
         <h2 id="first-visit-heading">
           A little preparation.
@@ -343,7 +345,7 @@ export function FirstVisitGuide() {
       </div>
       <div className="visit-guide-list">
         {tips.map(({ Icon, title, text }) => (
-          <article key={title}>
+          <article key={title} data-reveal-item>
             <Icon aria-hidden="true" />
             <div>
               <h3>{title}</h3>

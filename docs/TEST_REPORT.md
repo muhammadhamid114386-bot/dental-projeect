@@ -18,9 +18,10 @@ This report concerns the current frontend-only scope. Previous booking persisten
 | `npm run build` | Passed; all page routes are static or statically generated, with no dynamic functions |
 | `npm run test:static` | Passed; 13 pages, removed backend files/endpoints, direct image files and static navigation payloads verified |
 | `npm run lint` / `npm run typecheck` | Passed |
-| `npm test` | 24 passed: twelve tests each in Chrome and Edge |
-| Automated axe checks | No violations for the selected WCAG A/AA tags on the homepage, booking and contact pages |
-| Responsive screenshots | Ten widths: no horizontal overflow, missing images or page runtime errors |
+| `npm test` | 28 passed across Chrome and Edge, including all four service booking links and reduced-motion behavior |
+| Automated axe checks | No violations for the selected WCAG A/AA tags across all 13 pages at desktop width |
+| Responsive screenshots | All 13 public routes at 320, 390, 768 and 1440 px, with no horizontal overflow, missing images or page errors |
+| Homepage scroll probe | 34 section entrances observed, with zero when reduced motion was enabled |
 
 The form checks confirmed no HTTP write/API calls, application cookies or local-storage values from submitting the forms. Submitted custom values disappear on reset/reload. No backend services or provider integrations are required or represented as live.
 

@@ -3,7 +3,7 @@ import { Brand, ButtonLink } from './ui';
 export function BookingCTA() {
   return (
     <section className="booking-cta container" data-reveal>
-      <div>
+      <div data-reveal-item>
         <span>Let’s take care of your smile</span>
         <h2>Ready when you are.</h2>
         <p>A little time for your smile. A thoughtful next step.</p>

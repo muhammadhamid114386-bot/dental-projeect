@@ -1,77 +1,86 @@
-import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ButtonLink, PageHeading } from '@/components/ui';
+import {
+  EditorialHero,
+  EditorialImage,
+  EditorialQuestions,
+  InteriorCTA,
+  JumpLink,
+  TextLink,
+  TopicList,
+} from '@/components/Interior';
+import { ButtonLink } from '@/components/ui';
 import { services } from '@/lib/content';
+import { serviceDetails } from '@/lib/service-details';
+
 export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return services.map(({ slug }) => ({ slug }));
 }
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = services.find((s) => s.slug === slug);
+  const service = services.find((item) => item.slug === slug);
   return { title: service?.title || 'Dental service', description: service?.summary };
 }
+
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = services.find((s) => s.slug === slug);
+  const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
+
+  const detail = serviceDetails[service.slug];
+  const booking = '/book?service=' + service.slug;
+
   return (
-    <div className="inner-page container">
-      <div className="breadcrumbs">
-        <Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.title}
-      </div>
-      <PageHeading
-        eyebrow="Explore your options"
-        title={service.title}
-        description={service.summary}
+    <div className="editorial-page">
+      <EditorialHero
+        current={service.title}
+        parent={['Services', '/services']}
+        description={detail.intro}
+        media={<EditorialImage asset={service.image} kind="tooth" priority />}
+      >
+        <ButtonLink href={booking}>Try booking</ButtonLink>
+        <JumpLink to="visit">What to expect</JumpLink>
+      </EditorialHero>
+      <section className="interior-shell interior-section interior-split" data-reveal>
+        <div data-reveal-item>
+          <h2>{detail.overviewTitle}</h2>
+        </div>
+        <div data-reveal-item>
+          <p>{detail.overview}</p>
+          <p className="interior-source">
+            Further reading from the <a href={detail.resource}>American Dental Association</a>.
+          </p>
+        </div>
+      </section>
+      <section id="visit" className="interior-band" data-reveal>
+        <div className="interior-shell interior-split visit-outline">
+          <div data-reveal-item>
+            <h2>What to expect</h2>
+            <p>A typical conversation about {service.title.toLowerCase()}.</p>
+          </div>
+          <TopicList topics={detail.visit} ordered />
+        </div>
+      </section>
+      <EditorialQuestions title="Common questions" questions={detail.questions} />
+      <section className="interior-shell related-treatments" data-reveal>
+        <h2 data-reveal-item>Explore other services</h2>
+        <ul>
+          {services
+            .filter((item) => item.slug !== slug)
+            .map((item) => (
+              <li key={item.slug} data-reveal-item>
+                <TextLink href={'/services/' + item.slug}>{item.title}</TextLink>
+              </li>
+            ))}
+        </ul>
+      </section>
+      <InteriorCTA
+        title={`Explore ${service.title.toLowerCase()} booking.`}
+        description="The demo opens with this service selected. Choose a sample time and see the confirmation screen."
+        href={booking}
       />
-      <div className="detail-layout">
-        <div className="detail-art">
-          <Image
-            src={'/assets/lumora/' + service.image + '.webp'}
-            width={360}
-            height={360}
-            alt={service.title + ' tooth illustration'}
-          />
-        </div>
-        <div className="detail-content">
-          <h2>A thoughtful starting point.</h2>
-          <p>{service.description}</p>
-          <h2>What to expect</h2>
-          <ol>
-            <li>Discuss your questions and what you would like help with.</li>
-            <li>Your clinician assesses your individual needs.</li>
-            <li>Review options, practical details and any proposed next steps together.</li>
-          </ol>
-          <p>
-            Treatment suitability, costs and timelines are discussed at consultation. This preview
-            does not offer individualized dental advice.
-          </p>
-          <ButtonLink href={'/book?service=' + service.slug}>Request an appointment</ButtonLink>
-        </div>
-      </div>
-      <div className="faq-list">
-        <details>
-          <summary>
-            Can I request this treatment directly?<span>+</span>
-          </summary>
-          <p>
-            You can request a consultation for this service. A clinician must assess suitability
-            before a treatment plan can be agreed.
-          </p>
-        </details>
-        <details>
-          <summary>
-            How long will a visit take?<span>+</span>
-          </summary>
-          <p>
-            Duration depends on the assessment and type of visit. Request slots are scheduling
-            intervals, not treatment duration estimates. Ask the clinic when they confirm your
-            request.
-          </p>
-        </details>
-      </div>
     </div>
   );
 }

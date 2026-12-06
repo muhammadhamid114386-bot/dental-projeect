@@ -38,12 +38,12 @@ Pushing to the linked branch triggers Vercel's normal automatic deployment. Ther
 
 - `/`: approved blue-and-white composition with a taller hero, supplied porcelain tooth, floating fixed capsule navigation, hover-open desktop service menu, service feature, trust ribbon, About, services and coordinated supporting sections.
 - The homepage treatment explorer switches between four care goals with pointer or keyboard controls and links to the relevant service or dummy appointment flow. A first-visit guide adds simple preparation prompts.
-- `/about`, `/services`, and four `/services/[slug]` pages.
+- `/about`, `/services`, and four treatment guides with consultation steps, individual FAQs and preselected appointment links.
 - `/book`: a browser-only service/date/time/details/review walkthrough. Sample times are fixed illustrations; fields contain dummy defaults. Submit shows **“Thank you!”** and clears the entered details. Reloading resets the demo.
 - `/contact`: dummy fields and a browser-only thank-you message. No email or message is created.
-- `/team`, `/patient-stories`: truthful concept/empty states, without fabricated people or reviews.
+- `/team` explains the care roles and labels its generated portrait as illustrative. `/patient-stories` contains clearly labeled fictional visit scenarios.
 - `/privacy`, `/terms`: describe the frontend demo accurately.
-- Search, dropdowns, FAQ, mobile menu, keyboard controls and reduced-motion behavior work. A skippable desktop welcome animation uses one session flag to avoid repeating; it contains no form data.
+- Search, dropdowns, FAQ, mobile menu and keyboard controls work. Smooth anchor scrolling, a scroll progress line and section entrances respect reduced motion. A skippable desktop welcome animation uses one session flag to avoid repeating.
 
 `/admin` and `/api/*` have been removed and return the normal not-found response.
 
@@ -65,6 +65,6 @@ With `npm start` running, `node scripts/visual-check.mjs` captures ten responsiv
 
 ## Assets and content
 
-`ASSET_MANIFEST.md` maps every supplied image to its preserved original and optimized WebP derivative. `npm run assets` rebuilds these image files at development time. The local variable font is included with its license. No image generation or stock replacements were used.
+`ASSET_MANIFEST.md` maps every supplied image to its preserved original and optimized WebP derivative and records the generated team portrait. `npm run assets` rebuilds the supplied image derivatives at development time. The local variable font is included with its license.
 
 Clinic scenes are concept visuals. No real clinic location, staff identity, patient review or business credentials are invented. The project is a design reference for prospective clients, not a functioning healthcare service.

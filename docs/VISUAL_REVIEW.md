@@ -57,3 +57,11 @@ The later request explicitly authorizes a taller hero and additional coordinated
 The desktop hero adds roughly 92–120 px of vertical space, with more room below the pedestal and above the trust ribbon. Mobile adds 62 px across its top/bottom spacing. The large masthead, central art, left care copy and right service feature keep the established composition.
 
 Two new sections use the existing palette, type and supplied assets: a treatment explorer with four selectable goals and relevant service/demo links, and a first-visit preparation guide. The explorer supports arrow/Home/End keys and keeps hidden panels out of the accessibility tree. No external UI code or dependencies were added. Forms remain browser-only dummy interactions.
+
+## Interior pages and scroll polish
+
+The split-stage direction (seed 1374038059) pairs readable copy with the supplied porcelain illustrations and clinic imagery. The original Plus Jakarta Sans and blue palette carry through to the new layouts. Full-screen pinning and looping videos were left out to keep the fixed navigation and the reading flow comfortable. The reference homepage composition stays intact while its content gains staggered entrances, a small desktop sculpture drift and a scroll progress line. All motion respects reduced-motion preferences.
+
+Seen on arrival: the page title, a short description and the route into the content. The service directory leads to four individual guides. Each guide offers steps, questions and a booking link that opens with the treatment selected. The team portrait and patient journeys are labeled concept content. The image prompt and provenance are in `ASSET_MANIFEST.md`.
+
+Reviewed the hero and content layouts at desktop, tablet and phone sizes. Adjustments after the first review shortened the Team headline and relaxed title tracking. The service directory passed the design inspector with zero failures and five style warnings covering typography count, an outlined shared control, gutters, video and motion density. The fixed navigation uses its established gutters, independently centered from the content. The remaining warnings reflect the shared reference design and the brief's restrained motion. No external components were copied.

@@ -29,6 +29,82 @@ test('all public pages and service details load with the intended font', async (
   expect(errors).toEqual([]);
 });
 
+test('every service guide has distinct content and starts booking with the right service', async ({
+  page,
+}) => {
+  const guides = [
+    [
+      'teeth-cleaning',
+      'Teeth Cleaning',
+      'Have your teeth cleaned',
+      'Is a cleaning the same as a checkup?',
+    ],
+    [
+      'cavity-treatment',
+      'Cavity Treatment',
+      'Discuss a restoration',
+      'Can a filling match my tooth color?',
+    ],
+    [
+      'dental-implants',
+      'Dental Implants',
+      'Assess the site',
+      'Does an implant replace the entire tooth?',
+    ],
+    [
+      'orthodontics',
+      'Orthodontics',
+      'Assess how the teeth meet',
+      'Do retainers matter after treatment?',
+    ],
+  ];
+
+  for (const [slug, title, step, question] of guides) {
+    await page.goto(`/services/${slug}/`);
+    await expect(page.getByRole('heading', { name: title, exact: true, level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: step, exact: true })).toBeVisible();
+    const faq = page.locator('details').filter({ hasText: question });
+    await faq.locator('summary').click();
+    await expect(faq).toHaveAttribute('open', '');
+    await page.getByRole('link', { name: 'Try booking', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/book/\\?service=${slug}`));
+    await expect(page.getByRole('radio', { name: title, exact: true })).toBeChecked();
+  }
+});
+
+test('anchor scrolling and section motion respect the reduced-motion preference', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/services/teeth-cleaning/');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth');
+  const progress = page.locator('.scroll-progress');
+  await expect(progress).toHaveCSS('display', 'block');
+  const initialProgress = await progress.evaluate((element) => getComputedStyle(element).transform);
+  await page.getByRole('link', { name: 'What to expect', exact: true }).click();
+  await expect(page).toHaveURL(/#visit$/);
+  await expect
+    .poll(() => progress.evaluate((element) => getComputedStyle(element).transform))
+    .not.toBe(initialProgress);
+  await expect(progress).toBeVisible();
+  await expect
+    .poll(() => page.locator('#visit').evaluate((element) => element.getBoundingClientRect().top))
+    .toBeLessThan(140);
+  await expect(page.locator('#visit')).toBeInViewport();
+  const question = page.locator('.interior-questions details').last();
+  await question.evaluate((element) =>
+    element.scrollIntoView({ behavior: 'instant', block: 'center' }),
+  );
+  await expect
+    .poll(() => question.evaluate((element) => element.getAnimations().length))
+    .toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+  await expect(progress).toBeHidden();
+  await expect.poll(() => question.evaluate((element) => element.getAnimations().length)).toBe(0);
+  await expect(question).toBeInViewport();
+});
+
 test('admin and application API endpoints have been removed', async ({ page, request }) => {
   for (const route of [
     '/admin/',

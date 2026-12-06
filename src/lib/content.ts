@@ -63,7 +63,7 @@ export const faqs = [
 ];
 export const visitSteps = [
   ['Choose your care', 'Explore a treatment or start with a general consultation.'],
-  ['Request a time', 'Find an available date and share a few contact details.'],
-  ['Receive confirmation', 'The team reviews your request and confirms your visit.'],
+  ['Pick a sample time', 'Choose a date and time in the appointment demo.'],
+  ['Preview confirmation', 'Submit the sample details to see the thank-you screen.'],
   ['Feel prepared', 'Ask any questions and arrive ready for your appointment.'],
 ];

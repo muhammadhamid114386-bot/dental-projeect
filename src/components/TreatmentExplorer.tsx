@@ -46,7 +46,7 @@ export default function TreatmentExplorer() {
 
   return (
     <section className="treatment-explorer container" aria-labelledby={`${id}-heading`} data-reveal>
-      <div className="explorer-heading">
+      <div className="explorer-heading" data-reveal-item>
         <div>
           <span className="eyebrow">Find your starting point</span>
           <h2 id={`${id}-heading`}>
@@ -55,7 +55,12 @@ export default function TreatmentExplorer() {
         </div>
         <p>Explore what matters to you, then take a closer look at the care options.</p>
       </div>
-      <div className="treatment-tabs" role="tablist" aria-label="Explore care by your goal">
+      <div
+        className="treatment-tabs"
+        role="tablist"
+        aria-label="Explore care by your goal"
+        data-reveal-item
+      >
         {choices.map((choice, index) => (
           <button
             key={choice.label}
@@ -75,7 +80,7 @@ export default function TreatmentExplorer() {
           </button>
         ))}
       </div>
-      <div className="treatment-panels">
+      <div className="treatment-panels" data-reveal-item>
         {services.map((service, index) => (
           <div
             key={service.slug}
