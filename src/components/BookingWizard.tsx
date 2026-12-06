@@ -29,7 +29,10 @@ export default function BookingWizard({ services }: { services: Service[] }) {
 
   function go(next: number) {
     setStep(next);
-    requestAnimationFrame(() => heading.current?.focus());
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ block: 'nearest' });
+    });
   }
   function submitDemo() {
     setDetails({ ...sampleDetails });
@@ -43,8 +46,7 @@ export default function BookingWizard({ services }: { services: Service[] }) {
       <div className="notice">
         <strong>Appointment demo</strong>
         <br />
-        Try the experience with dummy details. Nothing is sent or saved, and no appointment is
-        booked.
+        Use sample details. Nothing is sent or saved, and no appointment is booked.
       </div>
       {done ? (
         <div className="success-state" role="status">
@@ -111,8 +113,7 @@ export default function BookingWizard({ services }: { services: Service[] }) {
                   )}
                 </div>
               </fieldset>
-              <div className="form-actions">
-                <span />
+              <div className="form-actions form-actions-next">
                 <button className="button" onClick={() => go(1)}>
                   Choose a time <ArrowRight size={18} />
                 </button>

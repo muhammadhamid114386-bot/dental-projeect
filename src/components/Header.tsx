@@ -186,7 +186,8 @@ export default function Header({ services, phone }: { services: Service[]; phone
           )}
           <Link className="button header-book" href="/book" aria-label="Book Appointment">
             <CalendarDays size={19} />
-            <span>Book Appointment</span>
+            <span className="header-book-full">Book Appointment</span>
+            <span className="header-book-short">Book</span>
           </Link>
           <button
             className="icon-button menu-trigger"

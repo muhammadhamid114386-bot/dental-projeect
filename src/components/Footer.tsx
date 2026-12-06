@@ -18,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="footer container">
       <div className="footer-top">
-        <div>
+        <div className="footer-brand">
           <Brand />
           <p>
             Thoughtful care.
@@ -37,7 +37,7 @@ export default function Footer() {
           <Link href="/contact">Contact us</Link>
           <Link href="/patient-stories">Patient stories</Link>
         </div>
-        <div>
+        <div className="footer-concept">
           <h2>A vision for better care</h2>
           <p>
             A dental website concept,

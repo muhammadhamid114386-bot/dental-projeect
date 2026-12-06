@@ -35,13 +35,6 @@ export default function Book() {
             </p>
             <TextLink href="/services">Compare dental services</TextLink>
           </div>
-          <div>
-            <h2>What happens when I submit?</h2>
-            <p>
-              You’ll see a thank-you message. Use the sample information provided, since the demo
-              keeps your details in the browser during the interaction.
-            </p>
-          </div>
         </aside>
       </section>
       <EditorialQuestions

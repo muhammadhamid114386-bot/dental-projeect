@@ -1,11 +1,5 @@
 import ContactForm from '@/components/ContactForm';
-import {
-  EditorialHero,
-  EditorialImage,
-  EditorialQuestions,
-  JumpLink,
-  TextLink,
-} from '@/components/Interior';
+import { EditorialHero, EditorialQuestions, TextLink } from '@/components/Interior';
 
 export const metadata = { title: 'Contact' };
 
@@ -16,16 +10,7 @@ export default function Contact() {
         current="Contact"
         title="Let’s talk about your visit."
         description="Have a question about a service or a first visit? Try sending a sample enquiry in the Lumora contact demo."
-        media={
-          <EditorialImage
-            asset="clinic-featured"
-            alt="A sunlit treatment room in the Lumora clinic concept"
-            priority
-          />
-        }
-      >
-        <JumpLink to="message-form">Try the contact form</JumpLink>
-      </EditorialHero>
+      />
       <section
         id="message-form"
         className="interior-shell interior-section editorial-form-layout"
@@ -46,10 +31,6 @@ export default function Contact() {
             <p>The appointment demo lets you choose a service and a sample date.</p>
             <TextLink href="/book">Open appointment booking</TextLink>
           </div>
-          <p className="form-demo-note">
-            Use sample details. The form shows a thank-you message in your browser, and your message
-            stays on this page.
-          </p>
         </aside>
       </section>
       <EditorialQuestions

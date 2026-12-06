@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import {
   Hero,
   TrustRibbon,
@@ -19,11 +20,35 @@ export default function Home() {
       <TrustRibbon />
       <AboutSection />
       <ServicesSection services={services} />
-      <TreatmentExplorer />
-      <WhySection />
-      <Experience />
-      <VisitSteps />
-      <FirstVisitGuide />
+      <section className="home-guides container" aria-labelledby="home-guides-heading">
+        <h2 id="home-guides-heading">Explore Lumora</h2>
+        <details name="home-guides">
+          <summary>
+            <h3>
+              Find the right treatment <Plus size={20} aria-hidden="true" />
+            </h3>
+          </summary>
+          <TreatmentExplorer />
+        </details>
+        <details name="home-guides">
+          <summary>
+            <h3>
+              Prepare for your first visit <Plus size={20} aria-hidden="true" />
+            </h3>
+          </summary>
+          <VisitSteps />
+          <FirstVisitGuide />
+        </details>
+        <details name="home-guides">
+          <summary>
+            <h3>
+              Our approach to care <Plus size={20} aria-hidden="true" />
+            </h3>
+          </summary>
+          <WhySection />
+          <Experience />
+        </details>
+      </section>
       <FaqSection />
       <BookingCTA />
     </>

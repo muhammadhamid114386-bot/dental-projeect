@@ -6,11 +6,6 @@
   padding-bottom: var(--editorial-gap);
 }
 
-.interior-shell {
-  width: min(90%, 1220px);
-  margin-inline: auto;
-}
-
 .editorial-hero {
   background: #f0f6fe;
   padding: clamp(130px, 13vw, 188px) 0 clamp(36px, 5.5vw, 78px);
@@ -436,13 +431,6 @@
 
 .editorial-form-aside h2 {
   font-size: clamp(23px, 2.5vw, 32px);
-}
-
-.form-demo-note {
-  border-radius: 16px;
-  padding: 15px 18px;
-  background: var(--editorial-paper);
-  font-size: 14px;
 }
 
 .legal-copy > h2 {

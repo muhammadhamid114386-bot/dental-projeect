@@ -9,6 +9,8 @@
   --muted: #424b54;
   --line: #cadcf5;
   --font: var(--font-jakarta), Arial, sans-serif;
+  --page-gutter: clamp(16px, 4vw, 60px);
+  --page-width: 1320px;
 }
 * {
   box-sizing: border-box;
@@ -92,14 +94,10 @@ select:focus-visible {
   outline: 3px solid #7dbaff;
   outline-offset: 4px;
 }
-.container {
-  width: 92%;
-  max-width: 1320px;
-  margin-inline: auto;
-}
-.wide-container {
-  width: 94.3%;
-  max-width: 1380px;
+.container,
+.wide-container,
+.interior-shell {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
   margin-inline: auto;
 }
 .button {
@@ -1623,9 +1621,6 @@ textarea {
   h2 {
     font-size: 30px;
   }
-  .site-header-wrap {
-    padding: 12px 4% 0;
-  }
   .header {
     padding: 11px 14px;
     border-radius: 23px;
@@ -1647,11 +1642,6 @@ textarea {
   }
   .search-trigger {
     display: none;
-  }
-  .header-book {
-    padding: 10px;
-    width: 40px;
-    height: 40px;
   }
   .header-book span {
     display: none;
@@ -2372,11 +2362,6 @@ textarea {
     display: none;
   }
 }
-@media (max-width: 767px) {
-  .container {
-    width: calc(100% - 36px);
-  }
-}
 .values-grid p,
 .visit-steps p,
 .faq-list p,
@@ -2421,7 +2406,7 @@ html {
   position: fixed;
   top: calc(var(--nav-offset) + env(safe-area-inset-top, 0px));
   z-index: 40;
-  padding: 0 3.5%;
+  padding: 0 var(--page-gutter);
   pointer-events: none;
 }
 .site-header-wrap .header,
@@ -2429,6 +2414,7 @@ html {
   pointer-events: auto;
 }
 .header {
+  max-width: var(--page-width);
   box-shadow:
     0 10px 36px #081d4920,
     0 1px 0 #081d4908;
@@ -2672,16 +2658,11 @@ html {
   }
 }
 @media (max-width: 767px) {
-  .site-header-wrap {
-    padding: 0 4%;
-  }
   .inner-page {
     padding-top: 150px;
   }
   .hero {
     height: auto;
-    padding-top: 118px;
-    padding-bottom: 108px;
   }
   .hero-inner {
     height: auto;

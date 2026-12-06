@@ -31,9 +31,9 @@ export function Hero() {
             <ButtonLink href="/book" variant="white">
               Book Appointment
             </ButtonLink>
-            <ButtonLink href="/services" variant="outline" arrow={false}>
+            <a href="#home-services" className="button outline">
               Our Services
-            </ButtonLink>
+            </a>
           </div>
         </div>
         <div className="hero-sculpture">
@@ -165,7 +165,7 @@ export function ServiceCards({ services }: { services: Service[] }) {
 }
 export function ServicesSection({ services }: { services: Service[] }) {
   return (
-    <section className="services-section" data-reveal>
+    <section id="home-services" className="services-section" data-reveal>
       <svg
         className="section-wave"
         viewBox="0 0 1440 42"

@@ -177,6 +177,7 @@ test('treatment explorer works with pointer and keyboard and opens the matching 
   page,
 }) => {
   await page.goto('/');
+  await page.getByText('Find the right treatment', { exact: true }).click();
   const tabs = page.getByRole('tablist', { name: 'Explore care by your goal' });
   await tabs.getByRole('tab', { name: 'Replace a missing tooth', exact: true }).click();
   let panel = page.getByRole('tabpanel');
@@ -191,6 +192,36 @@ test('treatment explorer works with pointer and keyboard and opens the matching 
   panel = page.getByRole('tabpanel');
   await panel.getByRole('link', { name: 'Try the appointment demo' }).click();
   await expect(page.getByRole('radio', { name: 'Cavity Treatment', exact: true })).toBeChecked();
+});
+
+test('mobile quick links and disclosures reveal the right section without crowding the page', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('.header-book-short')).toBeVisible();
+  await expect(page.locator('.hero-buttons a').first()).toBeInViewport();
+  const headerFrame = (await page.locator('.header').boundingBox())!;
+  const aboutFrame = (await page.locator('.about-section').boundingBox())!;
+  expect(aboutFrame.x).toBeCloseTo(headerFrame.x, 1);
+  expect(aboutFrame.width).toBeCloseTo(headerFrame.width, 1);
+  await expect(page.locator('.home-guides > details[open]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Our Services', exact: true }).first().click();
+  await expect(page).toHaveURL(/#home-services$/);
+  await expect(page.locator('#home-services h2')).toBeInViewport();
+  await page.getByText('Find the right treatment', { exact: true }).click();
+  await expect(page.getByRole('tablist')).toBeVisible();
+  await page.getByText('Prepare for your first visit', { exact: true }).click();
+  await expect(page.getByRole('tablist')).toBeHidden();
+  await expect(page.locator('#first-visit-heading')).toBeVisible();
+  await page.goto('/services/');
+  await page.getByRole('link', { name: 'Read the first-visit guide' }).click();
+  await expect(page).toHaveURL(/#first-visit-heading$/);
+  await expect(page.locator('#first-visit-heading')).toBeInViewport();
+  await page.goto('/book/');
+  await expect(page.getByRole('button', { name: 'Choose a time' })).toBeInViewport();
+  await page.goto('/contact/');
+  await expect(page.getByLabel('Full name', { exact: true })).toBeInViewport();
 });
 
 test('mobile navigation contains focus and closes on Escape and navigation', async ({ page }) => {
