@@ -31,7 +31,7 @@ export default function ContactForm({ demo, enabled }: { demo: boolean; enabled:
   }
   return (
     <div className="form-panel">
-      {demo && (
+      {demo && enabled && (
         <div className="notice">
           <strong>Demo contact form</strong>
           <br />

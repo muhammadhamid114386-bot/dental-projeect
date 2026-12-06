@@ -4,9 +4,11 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { initialServices, type Service } from './content';
 import type { Settings, Appointment, Staff } from './types';
+import { hasPersistentStorage, STORAGE_UNAVAILABLE_MESSAGE } from './storage';
 export const isDemo = () => process.env.DEMO_MODE !== 'false';
 let connection: DatabaseSync | undefined;
 export function db() {
+  if (!hasPersistentStorage()) throw new AppError(STORAGE_UNAVAILABLE_MESSAGE, 503);
   if (connection) return connection;
   // The database is runtime state, never a build artifact to trace into a deployment.
   const file = path.resolve(
@@ -17,20 +19,7 @@ export function db() {
   connection.exec(
     fs.readFileSync(path.join(process.cwd(), 'migrations', '001_initial.sql'), 'utf8'),
   );
-  const defaults: Settings = {
-    phone: '',
-    email: '',
-    address: '',
-    timezone: process.env.CLINIC_TIMEZONE || 'Asia/Karachi',
-    days: isDemo() ? [1, 2, 3, 4, 5, 6] : [],
-    start: '09:00',
-    end: '17:00',
-    slotMinutes: 30,
-    capacity: 1,
-    blockedDates: [],
-    bookingEnabled: isDemo(),
-    contactEnabled: isDemo(),
-  };
+  const defaults = defaultSettings();
   connection
     .prepare('INSERT OR IGNORE INTO settings(id,value) VALUES(1,?)')
     .run(JSON.stringify(defaults));
@@ -40,12 +29,31 @@ export function db() {
       .run(service.slug, JSON.stringify(service));
   return connection;
 }
+function defaultSettings(): Settings {
+  const enabled = hasPersistentStorage() && isDemo();
+  return {
+    phone: '',
+    email: '',
+    address: '',
+    timezone: process.env.CLINIC_TIMEZONE || 'Asia/Karachi',
+    days: enabled ? [1, 2, 3, 4, 5, 6] : [],
+    start: '09:00',
+    end: '17:00',
+    slotMinutes: 30,
+    capacity: 1,
+    blockedDates: [],
+    bookingEnabled: enabled,
+    contactEnabled: enabled,
+  };
+}
 export function getSettings(): Settings {
+  if (!hasPersistentStorage()) return defaultSettings();
   return JSON.parse(
     (db().prepare('SELECT value FROM settings WHERE id=1').get() as { value: string }).value,
   );
 }
 export function getServices(includeDisabled = false): Service[] {
+  if (!hasPersistentStorage()) return initialServices.map((service) => ({ ...service }));
   return (db().prepare('SELECT value FROM services').all() as { value: string }[])
     .map((s) => JSON.parse(s.value) as Service)
     .filter((s) => includeDisabled || s.enabled)

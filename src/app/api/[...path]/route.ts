@@ -30,6 +30,7 @@ import {
   serviceSchema,
   settingsSchema,
 } from '@/lib/validation';
+import { hasPersistentStorage, STORAGE_UNAVAILABLE_MESSAGE } from '@/lib/storage';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 type Context = { params: Promise<{ path: string[] }> };
@@ -81,6 +82,7 @@ export async function GET(req: NextRequest, ctx: Context) {
 }
 export async function POST(req: NextRequest, ctx: Context) {
   try {
+    if (!hasPersistentStorage()) throw new AppError(STORAGE_UNAVAILABLE_MESSAGE, 503);
     const expected = new URL(process.env.SITE_URL || 'http://localhost:3000').origin;
     if (req.headers.get('origin') !== expected)
       throw new AppError('Request origin is not allowed.', 403);

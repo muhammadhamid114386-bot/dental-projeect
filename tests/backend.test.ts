@@ -122,6 +122,33 @@ test('rate limits and audit persist in database', () => {
   const count = db().prepare('SELECT COUNT(*) AS count FROM audit').get() as { count: number };
   assert.ok(count.count >= 5);
 });
+test('Vercel serves public defaults without reusing or opening SQLite', () => {
+  const previous = process.env.VERCEL;
+  const previousDemo = process.env.DEMO_MODE;
+  process.env.VERCEL = '1';
+  try {
+    for (const mode of ['true', 'false']) {
+      process.env.DEMO_MODE = mode;
+      assert.equal(getSettings().bookingEnabled, false);
+      assert.equal(getSettings().contactEnabled, false);
+      assert.deepEqual(getSettings().days, []);
+      assert.deepEqual(slotsForDate(date), []);
+      assert.equal(sessionFromToken('leftover-cookie'), null);
+      assert.throws(
+        () => db(),
+        (error: unknown) => error instanceof Error && 'status' in error && error.status === 503,
+      );
+      assert.throws(() => requestAppointment(request), /not configured/);
+      assert.throws(() => rateLimit('disabled-storage'), /not configured/);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = previous;
+    if (previousDemo === undefined) delete process.env.DEMO_MODE;
+    else process.env.DEMO_MODE = previousDemo;
+  }
+});
+
 test.after(() => {
   db().close();
   fs.rmSync(path.dirname(process.env.DATABASE_PATH!), { recursive: true, force: true });

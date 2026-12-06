@@ -7,7 +7,7 @@ Final verification: December 6, 2026. Run on Windows with Node 24.18.0 and Next.
 | `npm run build` | Passed; all public, service, booking and admin routes compiled. No outstanding build warnings. |
 | `npm run typecheck` | Passed |
 | `npm run lint` | Passed; generated Next.js/test report directories excluded |
-| `npm test` | 6 backend tests passed |
+| `npm test` | 7 backend tests passed, including the Vercel storage guard |
 | `npm run test:e2e` | 20 browser tests passed: 10 each in installed Chrome and Edge |
 | Final regression after font/loading refinements | Full suite rerun: all 20 browser tests passed, including loaded-font assertions |
 | `node scripts/production-smoke.mjs` | Passed: fresh live database starts with intake closed, public admin access is denied, staff authentication succeeds, session has Secure/HTTP-only/SameSite Strict flags, security headers present |
@@ -36,8 +36,14 @@ These are local synthetic measurements with no CPU/network throttling and reduce
 
 ## Verification limits / launch requirements
 
-Safari/WebKit and Firefox were not available/run; Chrome and Edge are both Chromium-based. No public hosting, HTTPS proxy deployment, Docker build, provider email/SMS delivery, password recovery service, backup restoration drill or actual clinic data was tested. No notification provider is integrated. The production app requires one Node 24 instance with persistent disk; Vercel/ephemeral serverless SQLite is unsupported.
+Safari/WebKit and Firefox were not available/run; Chrome and Edge are both Chromium-based. No HTTPS proxy deployment, Docker build, provider email/SMS delivery, password recovery service, backup restoration drill or actual clinic data was tested. No notification provider is integrated. The full persistence workflow requires one Node 24 instance with persistent disk. Vercel supports the public website with online intake/staff operations disabled until a hosted database adapter is added.
 
 Real clinic contact/location/hours/services, real staff profiles, consented testimonials, retention/deletion procedure and legal policy review remain owner inputs. Staff creation is a local operator command; no default password is included. Use a new production database when leaving demo mode.
 
 Artifacts are in ignored `artifacts/`, including screenshots, visual/motion/performance reports, and a production smoke report. Browser traces/reports live under ignored `test-results/` and `playwright-report/`.
+
+## Vercel filesystem regression
+
+The reported deployment crashed in `mkdir('/var/task/data')` because layout/page reads initialized local SQLite. `VERCEL=1` now stops SQLite access before any filesystem operation. Public settings/catalog reads return safe supplied defaults, forms are disabled, staff access shows setup pending, write APIs return 503, and stale/forged cookies cannot activate staff operations. `STORAGE_MODE=disabled` supports the same mode on other hosts without persistent disk. There is no `/tmp` database workaround or fake persistence.
+
+Validation for this fix: lint, TypeScript and seven backend tests passed; a production build made with `VERCEL=1` passed. `npm run test:vercel` verified 14 page responses, the custom 404, empty availability, protected APIs, rejected mutations, disabled forms, absence of a password form, zero browser runtime errors and no database directory creation. Its actual homepage screenshot was inspected at the reference width. Local booking/admin regressions are covered by the Chrome/Edge browser suite.

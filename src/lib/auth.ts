@@ -2,6 +2,7 @@ import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypt
 import { cookies } from 'next/headers.js';
 import { AppError, db } from './db';
 import type { Staff } from './types';
+import { hasPersistentStorage } from './storage';
 export const SESSION_COOKIE = 'lumora_staff';
 export const hashToken = (value: string) => createHash('sha256').update(value).digest('hex');
 export function hashPassword(password: string) {
@@ -28,7 +29,7 @@ export function login(email: string, password: string) {
   return token;
 }
 export function sessionFromToken(token: string): Staff | null {
-  if (!token) return null;
+  if (!token || !hasPersistentStorage()) return null;
   const row = db()
     .prepare(
       'SELECT s.id,s.email,s.role FROM staff s JOIN sessions t ON t.staff_id=s.id WHERE t.token=? AND t.expires>?',

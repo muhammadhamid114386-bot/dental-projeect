@@ -62,7 +62,19 @@ Browser tests launch an isolated demo server on port 3100 with a unique database
 
 See `docs/TEST_REPORT.md`, `docs/VISUAL_REVIEW.md`, `ASSET_MANIFEST.md`, and `docs/asset-audit.json` for actual validation and imagery details.
 
-## Production deployment
+## Vercel deployment
+
+The public website can be deployed to Vercel with Node 24.x and the Next.js framework preset. Set `SITE_URL` to the exact HTTPS site URL and keep `DEMO_MODE=true` while clinic information is awaiting review. `VERCEL=1` is provided by Vercel and automatically prevents all local SQLite access, including during layout/page rendering. Public pages use the supplied service catalog and unset contact details.
+
+On Vercel, appointment and contact intake are disabled and `/admin` shows a setup-pending state. API mutations return a clear 503 configuration response; an old staff cookie cannot bypass this. No SQLite files are created under `/var/task` or `/tmp`. **A hosted database adapter is still required to enable booking, contact storage and staff operations on Vercel.** Adding a database URL alone does not enable an adapter in this version. Local persistence and the full staff workflow remain available on a persistent-disk Node server.
+
+Import the GitHub repository, select Node 24.x, use `npm run build`, and leave the Next.js output directory at its default. After changing environment variables, redeploy. Do not copy the local `SITE_URL` value into Vercel. `STORAGE_MODE=disabled` provides the same safe public-only mode on another host without persistent disk.
+
+`npm run test:vercel` starts the production build with `VERCEL=1`, checks public routes, disabled forms, protected APIs and forged sessions, and verifies that no database directory is created. It uses the installed Chrome path configured in the smoke script.
+
+See [Vercel filesystem documentation](https://vercel.com/docs/functions/runtimes#file-system-support) for the platform constraint.
+
+## Production deployment with local persistence
 
 Use a Node 24 server with **persistent local disk**, one running application instance, HTTPS and a reverse proxy. Do not deploy the SQLite database to ephemeral Vercel/serverless storage. A hosted Postgres adapter is required before using multi-instance or serverless hosting; it is not implemented or claimed here.
 

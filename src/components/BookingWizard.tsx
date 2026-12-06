@@ -97,7 +97,7 @@ export default function BookingWizard({
   }
   return (
     <div className="form-panel">
-      {demo && (
+      {demo && enabled && (
         <div className="notice">
           <strong>Demo appointment request</strong>
           <br />

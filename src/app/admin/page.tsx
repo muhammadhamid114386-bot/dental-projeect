@@ -2,8 +2,24 @@ import AdminDashboard, { AdminLogin } from '@/components/Admin';
 import { currentStaff } from '@/lib/auth';
 import { db, getServices, getSettings, isDemo } from '@/lib/db';
 import type { Appointment, Enquiry, Audit } from '@/lib/types';
+import { hasPersistentStorage } from '@/lib/storage';
+import { ButtonLink, PageHeading } from '@/components/ui';
 export const metadata = { title: 'Staff Dashboard', robots: { index: false, follow: false } };
 export default async function Admin() {
+  if (!hasPersistentStorage())
+    return (
+      <div className="inner-page container">
+        <PageHeading eyebrow="Lumora staff" title="Staff access is not configured yet." />
+        <div className="empty-state">
+          <h2>Online setup is pending.</h2>
+          <p>
+            The site owner needs to connect persistent storage before staff sign-in and request
+            management can be enabled.
+          </p>
+          <ButtonLink href="/">Back to Lumora</ButtonLink>
+        </div>
+      </div>
+    );
   const staff = await currentStaff();
   if (!staff)
     return (
