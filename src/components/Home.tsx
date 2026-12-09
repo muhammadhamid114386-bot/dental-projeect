@@ -12,7 +12,7 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { ButtonLink, ToothLogo } from './ui';
-import { faqs, visitSteps, type Service } from '@/lib/content';
+import { faqs, type Service } from '@/lib/content';
 export function Hero() {
   return (
     <section className="hero">
@@ -187,62 +187,43 @@ export function ServicesSection({ services }: { services: Service[] }) {
     </section>
   );
 }
-export function WhySection() {
+export function CareApproach() {
+  const values = [
+    {
+      Icon: HeartHandshake,
+      title: 'Space to feel comfortable',
+      text: 'Take time to talk about what matters to you.',
+    },
+    {
+      Icon: ShieldCheck,
+      title: 'Clarity at every step',
+      text: 'Understand your options and ask questions before deciding.',
+    },
+    {
+      Icon: UsersRound,
+      title: 'Care that feels personal',
+      text: 'Discuss what works for your needs and preferences.',
+    },
+  ];
+
   return (
-    <section className="why-section container" data-reveal>
-      <div className="section-heading" data-reveal-item>
-        <span className="eyebrow">The Lumora approach</span>
-        <h2>
-          Good care starts with <em>you.</em>
-        </h2>
-        <p>A considered approach to every conversation, every question, every visit.</p>
-      </div>
-      <div className="values-grid">
-        {[
-          [
-            HeartHandshake,
-            'Space to feel comfortable',
-            'A welcoming approach, with time to talk about what matters to you.',
-          ],
-          [
-            ShieldCheck,
-            'Clarity at every step',
-            'Understand your options and ask questions before making a decision.',
-          ],
-          [
-            UsersRound,
-            'Care that feels personal',
-            'A care conversation shaped around your needs, preferences and smile.',
-          ],
-        ].map(([Icon, title, text]) => {
-          const I = Icon as typeof HeartHandshake;
-          return (
-            <article key={String(title)} data-reveal-item>
-              <I />
-              <h3>{String(title)}</h3>
-              <p>{String(text)}</p>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-export function Experience() {
-  return (
-    <section className="experience container" data-reveal>
+    <section className="experience" aria-labelledby="care-approach-heading" data-reveal>
       <div data-reveal-item>
-        <span className="eyebrow">A little more at ease</span>
-        <h2>
-          A comfortable
-          <br />
-          dental experience.
-        </h2>
-        <p>Bright spaces. Considered details. A vision for a more welcoming kind of dental care.</p>
+        <h3 id="care-approach-heading">Our approach to care</h3>
+        <ul className="care-values">
+          {values.map(({ Icon, title, text }) => (
+            <li key={title}>
+              <Icon aria-hidden="true" />
+              <div>
+                <h4>{title}</h4>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
         <ButtonLink href="/about" variant="text-button">
           Discover Lumora
         </ButtonLink>
-        <small>Clinic concept visual</small>
       </div>
       <Image
         data-reveal-item
@@ -252,27 +233,6 @@ export function Experience() {
         alt="Concept of a light-filled blue and white dental treatment space"
         sizes="(max-width: 767px) 90vw, 55vw"
       />
-    </section>
-  );
-}
-export function VisitSteps() {
-  return (
-    <section className="visit-section container" data-reveal>
-      <div className="section-heading" data-reveal-item>
-        <span className="eyebrow">Your next step</span>
-        <h2>
-          Your visit, <em>made simple.</em>
-        </h2>
-      </div>
-      <ol className="visit-steps">
-        {visitSteps.map(([title, text], i) => (
-          <li key={title} data-reveal-item>
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
@@ -325,22 +285,15 @@ export function FirstVisitGuide() {
     },
   ];
   return (
-    <section
-      className="first-visit-guide container"
-      aria-labelledby="first-visit-heading"
-      data-reveal
-    >
+    <section className="first-visit-guide" aria-labelledby="first-visit-heading" data-reveal>
       <div className="visit-guide-intro" data-reveal-item>
-        <span className="eyebrow">Before your first visit</span>
-        <h2 id="first-visit-heading">
-          A little preparation.
-          <br /> <em>A little more at ease.</em>
-        </h2>
+        <h3 id="first-visit-heading">Prepare for your first visit</h3>
         <p>
-          Good conversations make the next step feel easier. Here are a few useful starting points.
+          Pick a service and sample time to see how booking works, then use these tips to think
+          through your first visit.
         </p>
-        <ButtonLink href="/contact" variant="text-button">
-          Explore the contact demo
+        <ButtonLink href="/book" variant="text-button">
+          Try the appointment demo
         </ButtonLink>
       </div>
       <div className="visit-guide-list">
@@ -348,7 +301,7 @@ export function FirstVisitGuide() {
           <article key={title} data-reveal-item>
             <Icon aria-hidden="true" />
             <div>
-              <h3>{title}</h3>
+              <h4>{title}</h4>
               <p>{text}</p>
             </div>
           </article>

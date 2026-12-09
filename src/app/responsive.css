@@ -21,66 +21,17 @@
 }
 
 .home-guides {
-  padding-block: clamp(36px, 5vw, 76px);
+  display: grid;
+  gap: clamp(26px, 4vw, 58px);
+  padding-block: clamp(32px, 5vw, 72px);
 }
 
 .home-guides > h2 {
-  margin-bottom: 18px;
   text-align: center;
 }
 
-.home-guides > details {
-  border-bottom: 1px solid var(--line);
-}
-
-.home-guides > details:first-of-type {
-  border-top: 1px solid var(--line);
-}
-
-.home-guides > details > summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.home-guides > details > summary::-webkit-details-marker {
-  display: none;
-}
-
-.home-guides > details > summary h3 {
-  min-height: 52px;
-  padding-block: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  font-size: clamp(16px, 2vw, 21px);
-}
-
-.home-guides > details > summary:hover,
-.home-guides > details > summary svg {
-  color: var(--brand-blue);
-}
-
-.home-guides > details > summary svg {
-  flex: none;
-}
-
-.home-guides > details[open] > summary svg {
-  rotate: 45deg;
-}
-
-.home-guides > details > .container {
-  width: 100%;
-}
-
-.home-guides .treatment-explorer,
-.home-guides .visit-section,
-.home-guides .why-section {
-  padding-block: clamp(24px, 4vw, 52px);
-}
-
-.home-guides .experience {
-  margin-bottom: 24px;
+.home-guides h3 {
+  font-size: clamp(23px, 2.9vw, 38px);
 }
 
 .form-actions-next {
@@ -206,13 +157,14 @@
     padding-block: 30px 46px;
   }
 
-  .about-image,
-  .experience img {
+  .about-image {
     aspect-ratio: 2;
   }
 
   .about-copy,
-  .experience > div,
+  .visit-guide-intro,
+  .experience h3,
+  .experience .text-button,
   .faq-section > div:first-child,
   .booking-cta {
     text-align: center;
@@ -220,7 +172,13 @@
 
   .about-copy h2,
   .about-copy > p,
-  .experience p {
+  .visit-guide-intro > p {
+    margin-inline: auto;
+  }
+
+  .experience .text-button {
+    display: flex;
+    width: fit-content;
     margin-inline: auto;
   }
 

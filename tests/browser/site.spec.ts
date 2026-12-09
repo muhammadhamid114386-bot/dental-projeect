@@ -177,7 +177,6 @@ test('treatment explorer works with pointer and keyboard and opens the matching 
   page,
 }) => {
   await page.goto('/');
-  await page.getByText('Find the right treatment', { exact: true }).click();
   const tabs = page.getByRole('tablist', { name: 'Explore care by your goal' });
   await tabs.getByRole('tab', { name: 'Replace a missing tooth', exact: true }).click();
   let panel = page.getByRole('tabpanel');
@@ -194,7 +193,7 @@ test('treatment explorer works with pointer and keyboard and opens the matching 
   await expect(page.getByRole('radio', { name: 'Cavity Treatment', exact: true })).toBeChecked();
 });
 
-test('mobile quick links and disclosures reveal the right section without crowding the page', async ({
+test('mobile quick links reach visible homepage sections without opening disclosures', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -205,15 +204,14 @@ test('mobile quick links and disclosures reveal the right section without crowdi
   const aboutFrame = (await page.locator('.about-section').boundingBox())!;
   expect(aboutFrame.x).toBeCloseTo(headerFrame.x, 1);
   expect(aboutFrame.width).toBeCloseTo(headerFrame.width, 1);
-  await expect(page.locator('.home-guides > details[open]')).toHaveCount(0);
+  const guides = page.getByRole('region', { name: 'Explore Lumora' });
+  await expect(guides.locator('details')).toHaveCount(0);
+  await expect(guides.getByRole('tablist')).toBeVisible();
+  await expect(guides.getByRole('heading', { name: 'Prepare for your first visit' })).toBeVisible();
+  await expect(guides.getByRole('heading', { name: 'Our approach to care' })).toBeVisible();
   await page.getByRole('link', { name: 'Our Services', exact: true }).first().click();
   await expect(page).toHaveURL(/#home-services$/);
   await expect(page.locator('#home-services h2')).toBeInViewport();
-  await page.getByText('Find the right treatment', { exact: true }).click();
-  await expect(page.getByRole('tablist')).toBeVisible();
-  await page.getByText('Prepare for your first visit', { exact: true }).click();
-  await expect(page.getByRole('tablist')).toBeHidden();
-  await expect(page.locator('#first-visit-heading')).toBeVisible();
   await page.goto('/services/');
   await page.getByRole('link', { name: 'Read the first-visit guide' }).click();
   await expect(page).toHaveURL(/#first-visit-heading$/);

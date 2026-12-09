@@ -6,6 +6,7 @@ import {
   EditorialQuestions,
   InteriorCTA,
   JumpLink,
+  TextLink,
 } from '@/components/Interior';
 import { services } from '@/lib/content';
 import { serviceDetails } from '@/lib/service-details';
@@ -63,11 +64,7 @@ export default function Services() {
               Start with what you’ve noticed or what you’d like to change. A consultation gives you
               room to discuss your priorities before choosing a treatment.
             </p>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The browser opens the enclosing disclosure when it navigates to this fragment. */}
-            <a className="interior-link" href="/#first-visit-heading">
-              Read the first-visit guide
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            <TextLink href="/#first-visit-heading">Read the first-visit guide</TextLink>
           </div>
         </div>
       </section>

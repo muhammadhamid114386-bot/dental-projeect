@@ -61,9 +61,3 @@ export const faqs = [
     'This is a frontend design reference with supplied concept imagery. Both forms show a thank-you message only; there is no booking system, message delivery or data storage.',
   ],
 ];
-export const visitSteps = [
-  ['Choose your care', 'Explore a treatment or start with a general consultation.'],
-  ['Pick a sample time', 'Choose a date and time in the appointment demo.'],
-  ['Preview confirmation', 'Submit the sample details to see the thank-you screen.'],
-  ['Feel prepared', 'Ask any questions and arrive ready for your appointment.'],
-];

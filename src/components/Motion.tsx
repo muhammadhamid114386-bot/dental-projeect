@@ -82,14 +82,12 @@ export default function Motion() {
 
     observeContent();
     streamedContent.observe(main, { childList: true, subtree: true });
-    main.addEventListener('toggle', observeContent, true);
     preference.addEventListener('change', onPreferenceChange);
     main.addEventListener('animationend', endReveal);
     main.addEventListener('animationcancel', endReveal);
     return () => {
       cancelMotion();
       streamedContent.disconnect();
-      main.removeEventListener('toggle', observeContent, true);
       preference.removeEventListener('change', onPreferenceChange);
       main.removeEventListener('animationend', endReveal);
       main.removeEventListener('animationcancel', endReveal);

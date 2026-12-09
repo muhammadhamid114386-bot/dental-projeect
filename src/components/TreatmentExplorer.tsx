@@ -45,15 +45,10 @@ export default function TreatmentExplorer() {
   }
 
   return (
-    <section className="treatment-explorer container" aria-labelledby={`${id}-heading`} data-reveal>
+    <section className="treatment-explorer" aria-labelledby={`${id}-heading`} data-reveal>
       <div className="explorer-heading" data-reveal-item>
-        <div>
-          <span className="eyebrow">Find your starting point</span>
-          <h2 id={`${id}-heading`}>
-            A little guidance for <em>your smile.</em>
-          </h2>
-        </div>
-        <p>Explore what matters to you, then take a closer look at the care options.</p>
+        <h3 id={`${id}-heading`}>Find the right treatment</h3>
+        <p>Choose a goal to see the relevant service and what you could discuss at a visit.</p>
       </div>
       <div
         className="treatment-tabs"
@@ -99,12 +94,11 @@ export default function TreatmentExplorer() {
                 alt={`${service.title} porcelain tooth illustration`}
                 sizes="(max-width: 767px) 220px, 320px"
               />
-              <span>A thoughtful next step</span>
             </div>
             <div className="treatment-copy">
-              <h3>{service.title}</h3>
+              <h4>{service.title}</h4>
               <p>{service.description}</p>
-              <h4>Helpful to discuss</h4>
+              <p className="treatment-topics-label">Helpful to discuss</p>
               <ul>
                 {choices[index].topics.map((topic) => (
                   <li key={topic}>
