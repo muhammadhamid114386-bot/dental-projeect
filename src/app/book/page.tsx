@@ -2,8 +2,13 @@ import { Suspense } from 'react';
 import BookingWizard from '@/components/BookingWizard';
 import { EditorialHero, EditorialQuestions, TextLink } from '@/components/Interior';
 import { services } from '@/lib/content';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Book an Appointment' };
+export const metadata = pageMetadata(
+  'Appointment Preview',
+  'Try a four-step Lumora appointment demo with sample dates and times. No real appointment is booked or saved.',
+  '/book/',
+);
 
 export default function Book() {
   return (

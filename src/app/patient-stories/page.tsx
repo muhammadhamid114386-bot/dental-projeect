@@ -5,8 +5,13 @@ import {
   JumpLink,
   TextLink,
 } from '@/components/Interior';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Patient Stories' };
+export const metadata = pageMetadata(
+  'Fictional Patient Journeys',
+  'Explore fictional patient journeys that illustrate the Lumora dental website concept. They are not real reviews or clinical outcomes.',
+  '/patient-stories/',
+);
 
 const journeys = [
   {

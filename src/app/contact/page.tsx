@@ -1,7 +1,12 @@
 import ContactForm from '@/components/ContactForm';
 import { EditorialHero, EditorialQuestions, TextLink } from '@/components/Interior';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Contact' };
+export const metadata = pageMetadata(
+  'Contact Form Demo',
+  'Try the Lumora sample contact form. It shows a thank-you message in your browser; no enquiry is sent or saved.',
+  '/contact/',
+);
 
 export default function Contact() {
   return (

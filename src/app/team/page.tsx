@@ -6,8 +6,13 @@ import {
   JumpLink,
   TopicList,
 } from '@/components/Interior';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Our Team' };
+export const metadata = pageMetadata(
+  'Illustrative Care Team',
+  'Meet the illustrative dental care roles in the Lumora website concept. The portrait and roles do not represent verified clinic staff.',
+  '/team/',
+);
 
 export default function Team() {
   return (

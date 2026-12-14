@@ -35,6 +35,7 @@ export function Hero() {
               Our Services
             </a>
           </div>
+          <p className="hero-demo-note">Independent website concept · No real appointments</p>
         </div>
         <div className="hero-sculpture">
           <div className="pedestal" />
@@ -110,9 +111,9 @@ export function AboutSection() {
           A Modern Dental Clinic for the <em>Whole Family.</em>
         </h2>
         <p data-reveal-item>
-          Lumora Dental Clinic is dedicated to providing personalized, high-quality dental
-          treatments in a comfortable and welcoming environment. With thoughtful technology and an
-          attentive team, we aim to make dental care simple and stress-free.
+          Lumora imagines personalized dental care in a comfortable and welcoming setting. With
+          thoughtful technology and an attentive team, the concept explores how a visit can feel
+          clear, gentle and stress-free.
         </p>
         <div className="about-features" data-reveal-item>
           <div>

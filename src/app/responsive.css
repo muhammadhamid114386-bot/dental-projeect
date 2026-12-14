@@ -502,3 +502,32 @@
     margin-inline: 0;
   }
 }
+
+.hero-copy p.hero-demo-note {
+  max-width: 34ch;
+  margin-top: 12px;
+  color: #eaf5ff;
+  font-size: clamp(11px, 0.85vw, 13px);
+  line-height: 1.4;
+}
+
+.concept-note a {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--brand-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .hero-copy p.hero-demo-note {
+    max-width: 34ch;
+    margin: 9px auto 0;
+    font-size: 11px;
+  }
+
+  .concept-explainer .interior-split > div:last-child {
+    text-align: left;
+  }
+}

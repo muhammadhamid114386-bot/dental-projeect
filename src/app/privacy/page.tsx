@@ -1,5 +1,10 @@
 import { EditorialHero } from '@/components/Interior';
-export const metadata = { title: 'Demo Privacy Notice' };
+import { pageMetadata } from '@/lib/seo';
+export const metadata = pageMetadata(
+  'Demo Privacy Notice',
+  'Read how the Lumora frontend demo handles sample form details and browser activity. No form data is transmitted or stored by the app.',
+  '/privacy/',
+);
 export default function Privacy() {
   return (
     <div className="editorial-page">

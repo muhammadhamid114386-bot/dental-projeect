@@ -11,6 +11,7 @@ import {
 import { ButtonLink } from '@/components/ui';
 import { services } from '@/lib/content';
 import { serviceDetails } from '@/lib/service-details';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -21,7 +22,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
-  return { title: service?.title || 'Dental service', description: service?.summary };
+  if (!service) return pageMetadata('Dental Service Guide', 'Explore Lumora dental service guides.', '/services/');
+  return pageMetadata(
+    `${service.title} Guide`,
+    `${service.title} guide for the Lumora dental website concept. ${service.summary} No real clinic appointments are offered.`,
+    `/services/${slug}/`,
+  );
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {

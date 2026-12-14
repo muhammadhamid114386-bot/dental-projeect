@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Brand, ButtonLink } from './ui';
+import { developer } from '@/lib/seo';
 export function BookingCTA() {
   return (
     <section className="booking-cta container" data-reveal>
@@ -54,8 +55,12 @@ export default function Footer() {
         </div>
       </div>
       <p className="concept-note">
-        Frontend concept demo · Supplied clinic images are concept visuals. Forms show a thank-you
-        message only; nothing is sent or saved.
+        Independent website concept by{' '}
+        <a href={developer.portfolioUrl} rel="nofollow">
+          {developer.name}
+        </a>
+        . Supplied clinic images are concept visuals. Forms show a thank-you message only; nothing
+        is sent or saved. This is not an operating dental clinic.
       </p>
     </footer>
   );

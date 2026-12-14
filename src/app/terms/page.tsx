@@ -1,5 +1,10 @@
 import { EditorialHero } from '@/components/Interior';
-export const metadata = { title: 'Demo Website Terms' };
+import { pageMetadata } from '@/lib/seo';
+export const metadata = pageMetadata(
+  'Demo Website Terms',
+  'Lumora is an independent dental website demonstration with illustrative service content, images and appointment times.',
+  '/terms/',
+);
 export default function Terms() {
   return (
     <div className="editorial-page">

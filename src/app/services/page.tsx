@@ -10,8 +10,13 @@ import {
 } from '@/components/Interior';
 import { services } from '@/lib/content';
 import { serviceDetails } from '@/lib/service-details';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Our Services' };
+export const metadata = pageMetadata(
+  'Dental Service Guides',
+  'Explore four dental treatment guides in the Lumora website concept, from teeth cleaning to orthodontics. This is not a live clinic.',
+  '/services/',
+);
 
 export default function Services() {
   return (

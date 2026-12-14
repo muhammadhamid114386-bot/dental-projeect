@@ -30,7 +30,7 @@ The deployable website is the **`out/` folder**. It contains only static HTML, C
 
 Import the connected GitHub repository. Use the Next.js framework preset, Node 24.x and build command `npm run build`. Leave the Vercel **Output Directory override disabled** (the Next.js adapter uses its default `.next` build metadata and detects the static export). Do not override the Next.js output directory to `out`; that causes `NEXT_NO_ROUTES_MANIFEST`. The exported files in `out/` are for ordinary static hosts and the local preview. Framework/build settings are declared in `vercel.json`.
 
-No database, authentication or email environment variables are needed. Old `DATABASE_PATH`, `DEMO_MODE` and storage settings can be removed from Vercel; the application no longer reads them. `SITE_URL` is optional and only sets build-time metadata. When absent, the Vercel production URL is used automatically. The demo always asks search engines not to index it.
+No database, authentication or email environment variables are needed. Old `DATABASE_PATH`, `DEMO_MODE` and storage settings can be removed from Vercel; the application no longer reads them. `SITE_URL` is optional and only sets build-time metadata. When absent, the Vercel production URL is used automatically, with the known production alias as a local-build fallback. The demo sends a `noindex, nofollow` meta directive on every public page. Its `robots.txt` lets general search crawlers read that directive while explicitly blocking OAI-SearchBot and GPTBot. The sitemap has no indexable URLs.
 
 Pushing to the linked branch triggers Vercel's normal automatic deployment. There are no filesystem writes, SQLite files or application server functions in the static export, so the former `/var/task/data` initialization error cannot occur in this version.
 
@@ -68,3 +68,5 @@ With `npm start` running, `node scripts/visual-check.mjs` captures ten responsiv
 `ASSET_MANIFEST.md` maps every supplied image to its preserved original and optimized WebP derivative and records the generated team portrait. `npm run assets` rebuilds the supplied image derivatives at development time. The local variable font is included with its license.
 
 Clinic scenes are concept visuals. No real clinic location, staff identity, patient review or business credentials are invented. The project is a design reference for prospective clients, not a functioning healthcare service.
+
+Muhammad Hamid confirmed this is his self-directed design and development demo and approved a subtle public credit. The homepage labels it as a concept; the About page explains the scope and links to the [verified Lumora project case study](https://itshamid.com/work/lumora-dental/). The footer links to his [portfolio](https://itshamid.com/) with `rel="nofollow"`. See [the attribution report](docs/project-attribution-report.md) and [portfolio integration record](docs/portfolio-integration.md).

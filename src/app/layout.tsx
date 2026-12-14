@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 import { services } from '@/lib/content';
+import { siteName, siteUrl, socialImage } from '@/lib/seo';
 const jakarta = localFont({
   src: '../../public/fonts/plus-jakarta-sans-latin-variable.woff2',
   variable: '--font-jakarta',
@@ -16,23 +17,20 @@ const jakarta = localFont({
   adjustFontFallback: 'Arial',
 });
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : 'http://127.0.0.1:3000'),
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'Lumora Dental Clinic | Thoughtful care. Brighter smiles.',
-    template: '%s | Lumora Dental Clinic',
+    default: 'Lumora Dental Clinic | Independent Dental Website Concept',
+    template: `%s | ${siteName}`,
   },
   description:
-    'Explore the Lumora Dental Clinic concept, discover dental services and request an appointment.',
+    'Explore Lumora, an independent dental website concept with four service guides and a sample appointment experience. No real clinic or booking is offered.',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'Lumora Dental Clinic',
-    description: 'Thoughtful care. Brighter smiles.',
-    images: ['/assets/lumora/clinic-featured.webp'],
+    type: 'website',
+    siteName,
+    title: 'Lumora Dental Clinic | Independent Dental Website Concept',
+    description: 'An independent dental website concept with treatment guides and a sample appointment experience.',
+    images: [socialImage],
   },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

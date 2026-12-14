@@ -206,6 +206,10 @@
   background: var(--editorial-paper);
 }
 
+.concept-explainer .interior-split > div:last-child p + p {
+  margin-top: 15px;
+}
+
 .interior-split .interior-link,
 .interior-image-split .interior-link {
   margin-top: 12px;

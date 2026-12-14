@@ -6,8 +6,13 @@ import {
   TextLink,
   TopicList,
 } from '@/components/Interior';
+import { developer, pageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'About Us' };
+export const metadata = pageMetadata(
+  'About the Lumora Website Concept',
+  'See the design approach and demo features behind Lumora Dental Clinic, an independent website concept by Muhammad Hamid.',
+  '/about/',
+);
 
 export default function About() {
   return (
@@ -78,6 +83,31 @@ export default function About() {
             questions, review the options and agree on a next step at a pace that works for you.
           </p>
           <TextLink href="/patient-stories">Explore sample patient journeys</TextLink>
+        </div>
+      </section>
+      <section className="interior-band concept-explainer" aria-labelledby="concept-heading" data-reveal>
+        <div className="interior-shell interior-split">
+          <div data-reveal-item>
+            <h2 id="concept-heading">About this concept</h2>
+            <p>An independent design and development demonstration.</p>
+          </div>
+          <div data-reveal-item>
+            <p>
+              Lumora Dental Clinic is a self-directed website concept by {developer.name} for
+              portfolio demonstration. It is not an official operating dental clinic website.
+            </p>
+            <p>
+              The blue-and-white experience uses supplied concept imagery, four treatment guides,
+              responsive navigation and a four-step appointment preview. Its sample times and
+              fictional patient journeys show how a visitor could explore care. The forms display a
+              local thank-you message; no appointment or enquiry is sent or saved.
+            </p>
+            <p>
+              <a className="interior-link" href={developer.caseStudyUrl} rel="nofollow">
+                Read the Lumora project case study
+              </a>
+            </p>
+          </div>
         </div>
       </section>
       <InteriorCTA
